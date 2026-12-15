@@ -4,11 +4,9 @@ import com.trackolap.sdk.location.TrackOlapLocation;
 
 /** Connect your own authenticated host session here. Never put a token in source code. */
 final class PartnerSession {
-    final long playProjectNumber;
     final TrackOlapLocation.SessionProvider provider;
 
-    PartnerSession(long playProjectNumber, TrackOlapLocation.SessionProvider provider) {
-        this.playProjectNumber = playProjectNumber;
+    PartnerSession(TrackOlapLocation.SessionProvider provider) {
         this.provider = provider;
     }
 

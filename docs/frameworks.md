@@ -32,7 +32,7 @@ Handle rejected calls using the error code. `SIGN_IN_REQUIRED` means no native u
    import com.trackolap.bridge.PartnerSession;
 
    // Inside your authenticated native sign-in callback
-   PartnerSession.connect(playProjectNumber, provider);
+   PartnerSession.connect(provider);
    ```
 
 4. Call `start()` after disclosure and consent. Display active tracking only when `status()` reports `TRACKING`. On terminal errors, log out before reconnecting. See [session status](permissions.md#session-status).

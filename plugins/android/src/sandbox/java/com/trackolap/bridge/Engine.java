@@ -48,7 +48,7 @@ final class Engine {
                 PartnerSession user = PartnerSession.current;
                 if (user == null) { reply.error("SIGN_IN_REQUIRED"); return; }
                 TrackOlapLocation.start(activity, TrackOlapLocation.Environment.SANDBOX,
-                        user.projectNumber, user.provider, this::update);
+                        user.provider, this::update);
                 open = true;
                 status = "CONNECTING";
                 break;

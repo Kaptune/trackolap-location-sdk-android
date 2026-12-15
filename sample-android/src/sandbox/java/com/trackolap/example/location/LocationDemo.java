@@ -47,7 +47,7 @@ public final class LocationDemo extends DemoApplication {
                 R.drawable.ic_pin, MainActivity.class);
         message = getString(R.string.starting);
         TrackOlapLocation.start(activity, TrackOlapLocation.Environment.SANDBOX,
-                session.playProjectNumber, session.provider, this::onStatus,
+                session.provider, this::onStatus,
                 TrackOlapLocation.PermissionMode.SDK_MANAGED, notification);
         sessionOpen = true;
         render();
