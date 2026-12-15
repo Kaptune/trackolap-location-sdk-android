@@ -30,8 +30,8 @@ Handle rejected calls using the error code. `SIGN_IN_REQUIRED` means no native u
 
 ## Connect a sandbox build
 
-1. Follow [customer onboarding](onboarding.md) to configure `S2S_BASE_URL` and the customer ID on your backend. Register the sandbox Android application ID and signing certificate. The preview app ID ends with `.preview`.
-2. Follow the framework guide to supply the extracted Maven directory. With the package alone you can review permissions. Tracking requires an approved sign-in.
+1. Follow [customer onboarding](onboarding.md) to configure `S2S_BASE_URL` and the customer ID on your backend. [Register the sandbox Android application](integration.md#sandbox-registration) with its exact package name and signing certificate. The preview app ID ends with `.preview`.
+2. Follow the framework guide to supply the extracted Maven directory. With the package alone you can review permissions. Tracking requires an authenticated session.
 3. Implement [SessionProvider](integration.md#2-connect-the-signed-in-user) in native Android code in your private app. Once the user signs in, call this on Android's main thread in the sandbox build only.
 
    ```java

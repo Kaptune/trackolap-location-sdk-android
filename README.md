@@ -24,7 +24,7 @@ The three framework plugins share an [Android bridge](plugins/android). They are
 | | Offline preview | Sandbox |
 | --- | --- | --- |
 | What you can try | Simulate tracking, punch-out, punch-in and stop | Review Android permissions and integrate real tracking |
-| What you need | Android build tools | Maven ZIP, then an authenticated host app and approved enrollment for tracking |
+| What you need | Android build tools | Maven ZIP, then a registered app and an authenticated session for tracking |
 | Location and network | No location permission or location collection | Can send real device locations while the app is minimized |
 
 ## Tracking controls
@@ -56,7 +56,7 @@ Open **TrackOlap Location**. Choose **Initialize SDK** to begin OUT and paused. 
 
 ## Connect the native Android sandbox
 
-1. Extract the [Maven ZIP](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.6/location-sdk-1.0.6-maven.zip) outside this checkout. Contact TrackOlap for sandbox enrollment before testing real tracking.
+1. Extract the [Maven ZIP](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.6/location-sdk-1.0.6-maven.zip) outside this checkout. [Register your sandbox application](docs/integration.md#sandbox-registration) before testing real tracking.
 2. From `sample-android`, point Gradle at the directory containing the top-level `com/` folder. Use an absolute path.
 
    ```sh

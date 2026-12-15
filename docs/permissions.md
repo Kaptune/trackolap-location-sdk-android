@@ -65,7 +65,7 @@ Visibility depends on Android and user settings. On [Android 13 and later](https
 
 ## Device test checklist
 
-Use an approved sandbox device and test account with consent. The sandbox can transmit real locations.
+Use a [registered sandbox app](integration.md#sandbox-registration) and a test account with the user’s consent. The sandbox can transmit real locations.
 
 1. Decline location access. Confirm that tracking stays off and review works when explicitly requested.
 2. Grant location and notification access, then start an authorized session. Confirm the active status and tap the notification to return to the app.

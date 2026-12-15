@@ -27,13 +27,17 @@ dependencies {
 }
 ```
 
-Arrange sandbox approval for your actual application ID, signing certificate and distribution method. A local debug build and a Play-distributed build may have different signing certificates. Use a dedicated test account. Keep your private integration in your own repository.
-
 ## Sandbox registration
 
-Register the installed Android `applicationId` as the package name. The SDK reads it as `installation.packageName`. There is no additional `appId` argument to `init()`. Your backend supplies `customerId` as the `tlp-cid` header and uses `S2S_BASE_URL` for TrackOlap session calls. See [where each value goes](onboarding.md#where-each-value-goes).
+1. Sign in to the [Partner SDK portal](https://local.trackwick.com/manager/admin/organization/partner-sdk/list) with your DEV account and create an application.
+2. Register the app name, exact Android package name (`applicationId`, including any suffix) and signing certificate SHA-256 for the build you will test. Local and Play-distributed builds may use different signing certificates.
+3. After the user signs in to your app, send `installation.toJson()` to your authenticated backend through the [session provider](#2-connect-the-signed-in-user). Your backend enrolls the installation when it [creates the sandbox session](onboarding.md#create-a-session). There is no separate manual device approval step.
 
-For approval, share the installed app name, exact package name, signing certificate SHA-256 and sandbox installation ID through your private onboarding channel. To obtain the last three fields without starting tracking, call `TrackOlapLocation.installation(applicationContext, TrackOlapLocation.Environment.SANDBOX)` on a worker thread. Use `packageName`, `certificateSha256` and `id` from the result. The two digests already use unpadded base64url. Re-enroll after a reinstall that creates a new installation key.
+To check the values before starting tracking, call `TrackOlapLocation.installation(applicationContext, TrackOlapLocation.Environment.SANDBOX)` on a worker thread. The result includes `packageName`, `certificateSha256` (unpadded base64url) and the installation ID (`id`). Reinstalling the app can generate a new installation ID. Always send the current installation details at sign-in.
+
+The SDK reads the package name automatically. There is no separate `appId` argument to `init()`. Your backend supplies `customerId` in the `tlp-cid` header and uses `S2S_BASE_URL` for TrackOlap session calls. See [where each value goes](onboarding.md#where-each-value-goes).
+
+Use a dedicated test account. Keep your private integration in your own repository.
 
 Version 1.0.6 requires no Play Integrity token, Cloud project number or debug/release flag. Use `init` in place of `start` and omit the old numeric argument. The published Android `start` overloads remain deprecated aliases. Android Keystore request signing and server signature verification remain mandatory. Google Play services still provide fused location.
 
@@ -71,7 +75,7 @@ return new PartnerSession(provider);
 
 ### Backend responsibilities
 
-- Derive the user and organization from the authenticated session. Check that this user may enroll the installation and that the app, signing identity and environment are approved. Treat client-supplied fields as claims requiring verification.
+- Derive the user and organization from the authenticated session. Check that this user may enroll the installation and that the app, signing identity and environment match the registration. Treat client-supplied fields as claims requiring verification.
 - Follow the [server configuration](onboarding.md#configure-your-backend) and [session request example](onboarding.md#create-a-session) to enroll the installation. Keep the API key and refresh token on the server. Return only the access token and required expiry information to the app.
 - Support idempotent revocation. Arrange durable retry for failures, including a way for the app to retry when the original request never reached your server.
 

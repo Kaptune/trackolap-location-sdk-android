@@ -30,9 +30,9 @@ TRACKOLAP_API_KEY=<customer-api-key>
 
 ## Register the Android app
 
-1. Register the app name, exact package and signing certificate for the sandbox build. Confirm SDK access is enabled for the customer and employee or asset. See [sandbox registration](integration.md#sandbox-registration) for how to read the certificate and installation ID.
+1. Create an application in the [Partner SDK portal](https://local.trackwick.com/manager/admin/organization/partner-sdk/list) and register the app name, exact package and signing certificate for the sandbox build. Confirm SDK access is enabled for the customer and employee or asset. See [sandbox registration](integration.md#sandbox-registration) for how to read the certificate and installation ID.
 2. After login, implement [`SessionProvider.accessToken(installation, renew)`](integration.md#2-connect-the-signed-in-user). Send `installation.toJson()` and the `renew` flag to your authenticated backend. The SDK serializes the environment in lowercase.
-3. On the backend, verify the signed-in user's organization, employee or asset mapping and approved installation. Select the matching customer credentials on the server. Never let the phone select another customer's credentials or submit an arbitrary employee ID.
+3. On the backend, verify the signed-in user's organization and employee or asset mapping. Check the installation details against the registered app. Select the matching customer credentials on the server. Never let the phone select another customer's credentials or submit an arbitrary employee ID.
 
 ## App to your backend
 
