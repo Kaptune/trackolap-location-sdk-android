@@ -1,0 +1,10 @@
+<resources>
+    <string name="start">Start sandbox tracking</string>
+    <string name="refresh">Refresh session</string>
+    <string name="needs_sign_in">Connect your app’s authenticated session provider to start. You can review permissions now.</string>
+    <string name="finishing">Signing out…</string>
+    <string name="starting">Connecting…</string>
+    <string name="permission_result">Permission review · %1$s</string>
+    <string name="notification_title">Sandbox tracking is active</string>
+    <string name="notification_text">Tap to review or stop location sharing.</string>
+</resources>

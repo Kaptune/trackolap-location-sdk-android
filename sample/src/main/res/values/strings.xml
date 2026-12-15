@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">TrackOlap Location</string>
+    <string name="heading">Location SDK</string>
+    <string name="preview">OFFLINE PREVIEW</string>
+    <string name="sandbox">SANDBOX</string>
+    <string name="preview_note">Simulate a work session. This preview does not request permissions, read your location or send data.</string>
+    <string name="sandbox_note">Use an approved test account. Starting a session can send your real location to TrackOlap, even while the app is minimized.</string>
+    <string name="session">Session status</string>
+    <string name="idle">Ready to start</string>
+    <string name="stop_preview">End simulation</string>
+    <string name="permissions">Review permissions</string>
+    <string name="stop">Stop and sign out</string>
+</resources>

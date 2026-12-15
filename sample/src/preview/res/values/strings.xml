@@ -1,0 +1,8 @@
+<resources>
+    <string name="active">Tracking</string>
+    <string name="paused">Paused</string>
+    <string name="stopped">Stopped</string>
+    <string name="start_preview">Start simulation</string>
+    <string name="pause_preview">Simulate punch-out</string>
+    <string name="resume_preview">Simulate punch-in</string>
+</resources>

@@ -1,0 +1,41 @@
+plugins {
+    id 'com.android.application' version '8.9.1'
+}
+
+def withSdk = providers.gradleProperty('trackolapMavenDir').isPresent()
+android {
+    namespace 'com.trackolap.example.location'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.trackolap.example.location'
+        if (!withSdk) applicationIdSuffix '.preview'
+        minSdk 24
+        targetSdk 36
+        versionCode 1
+        versionName '1.0'
+    }
+
+    sourceSets {
+        def mode = withSdk ? 'sandbox' : 'preview'
+        main.java.srcDir("src/$mode/java")
+        main.res.srcDir("src/$mode/res")
+        if (!withSdk) test.java.srcDir('src/previewTest/java')
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+    testOptions { unitTests.includeAndroidResources = true }
+}
+
+dependencies {
+    if (withSdk) {
+        implementation 'com.trackolap.android:location-sdk:0.1.0-alpha01'
+    } else {
+        testImplementation 'junit:junit:4.13.2'
+        testImplementation 'org.robolectric:robolectric:4.13'
+        constraints { testImplementation 'com.google.guava:guava:33.5.0-android' }
+    }
+}

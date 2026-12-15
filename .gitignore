@@ -1,0 +1,27 @@
+# Android builds and local project settings
+.gradle/
+.idea/
+*.iml
+local.properties
+build/
+captures/
+.DS_Store
+
+# Keep private repositories, enrollments, signing material and packages out of Git
+*.aar
+*.apk
+*.aab
+*.jar
+*.zip
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+.env*
+**/maven/
+**/private/
+**/secrets.properties
+**/google-services.json
+**/*-pins.json
+**/*enrollment*.json

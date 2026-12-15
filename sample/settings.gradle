@@ -1,0 +1,33 @@
+pluginManagement {
+    resolutionStrategy.eachPlugin {
+        if (requested.id.id == 'com.android.application') {
+            useModule("com.android.tools.build:gradle:${requested.version}")
+        }
+    }
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        def sdkPath = providers.gradleProperty('trackolapMavenDir').orNull
+        if (sdkPath != null) {
+            def sdkRepo = new File(sdkPath)
+            if (!sdkRepo.isAbsolute() || !sdkRepo.isDirectory()) {
+                throw new GradleException('trackolapMavenDir must be an absolute path to your local Maven repository.')
+            }
+            exclusiveContent {
+                forRepository { maven { url = sdkRepo.toURI() } }
+                filter { includeModule('com.trackolap.android', 'location-sdk') }
+            }
+        }
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.name = 'TrackOlapLocationSample'
