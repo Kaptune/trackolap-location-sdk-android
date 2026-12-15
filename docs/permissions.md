@@ -25,6 +25,8 @@ TrackOlapLocation.requestPermissions(activity, result -> {
 - For `LOCATION_DISABLED`, ask the user to enable device location. For `NOTIFICATIONS_DISABLED`, offer notification settings and explain how the user can check tracking in the app.
 - For `BUSY`, wait for the current request. For `NOT_DECLARED`, check the merged manifest.
 
+With SDK-managed permissions, consent is remembered for the same customer, installation, subject and disclosure across process restarts. Logout clears that choice. Android permissions are still checked. If consent is missing and saved uploads are eligible while OUT, the SDK can ask separately to send those events.
+
 The SDK declares coarse and fine location, foreground service permissions, notifications and internet access. Users can choose approximate location. Reduced accuracy can affect which readings are accepted.
 
 Choose `PermissionMode.HOST_MANAGED` only if your app handles disclosure, consent and permissions itself. Check grants again when the user returns from settings, then refresh the session.
@@ -33,7 +35,11 @@ The default manifest omits `ACCESS_BACKGROUND_LOCATION`. Starting a location for
 
 ## Ongoing notification
 
-During active tracking the SDK runs a location foreground service and posts an ongoing notification. The sandbox supplies its own title, text, icon and tap destination through [NotificationConfig](../sample-android/src/sandbox/java/com/trackolap/example/location/LocationDemo.java). Tapping the notification returns to the app. Employees see IN while tracking. A separate paused notification can show IN or OUT while signed attendance remains valid. An IN employee can be paused locally. The SDK removes the attendance notice on expiry or logout while running. Android 7 may retain a paused notice after process death.
+During active tracking the SDK runs its own Android location foreground service and posts an ongoing notification. The host app does not need to create a service. OUT or `endTracking()` stops that service. Heartbeats, automatic token renewal and authorized uploads can continue while the process survives. After process death, call `init()` on a visible activity once sign-in is restored.
+
+If an active session loses authorization due to expiry or token renewal, or location services are turned off, the SDK pauses sampling. The existing foreground service can wait up to 30 minutes with a paused notification. A fresh grant and enabled location services allow it to resume without reopening the app. When the service has stopped, Android may require a visible activity to start it again. See [Android foreground service restrictions](https://developer.android.com/develop/background-work/services/fgs/restrictions-bg-start).
+
+The sandbox supplies its own title, text, icon and tap destination through [NotificationConfig](../sample-android/src/sandbox/java/com/trackolap/example/location/LocationDemo.java). Tapping the notification returns to the app. Employees see IN while tracking. A separate paused notification can show IN or OUT while signed attendance remains valid. An IN employee can be paused locally. The SDK removes the attendance notice on expiry or logout while running. Android 7 may retain a paused notice after process death.
 
 Visibility depends on Android and user settings. On [Android 13 and later](https://developer.android.com/develop/ui/compose/notifications/notification-permission), users can deny the notification permission. The SDK explains the consequences and allows an explicit choice to continue. The system may show the service only in Task Manager. [Android 14](https://developer.android.com/about/versions/14/behavior-changes-all#non-dismissable-notifications) also allows users to dismiss many ongoing notifications. Always show tracking status and a stop control inside your app.
 
@@ -42,7 +48,9 @@ Visibility depends on Android and user settings. On [Android 13 and later](https
 | Listener result | What to do |
 | --- | --- |
 | `CONNECTING`, `RETRYING` | Show connection progress. Keep the existing session. |
-| `TRACKING` | Show the active state and keep the stop action available. |
+| `WAITING_FOR_FIX` | The provider is registered. Wait for a location that passes the signed filters. |
+| `APPROXIMATE_LOCATION` | Approximate access may prevent fixes from meeting the accuracy limit. Explain the effect and offer a user-initiated precise location request. |
+| `TRACKING` | At least one qualifying fix has entered the local queue. Keep the stop action available. Upload acknowledgement is separate. |
 | `PAUSED` | Check attendance and authorization. After a local stop, call `startTracking(activity)` to resume. |
 | `FOREGROUND_REQUIRED` | Return to a visible screen and refresh. |
 | `PERMISSION_REQUIRED`, `LOCATION_DISABLED`, `NOTIFICATIONS_DISABLED` | Offer the relevant permission review or settings action. |

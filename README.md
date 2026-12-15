@@ -1,14 +1,16 @@
 # TrackOlap Location SDK for Android
 
-**Version 1.0.4** · Android 7.0 (API 24) and later
+**Version 1.0.5** · Android 7.0 (API 24) and later
 
 **Connecting your own app?** See [Customer onboarding and authentication](docs/onboarding.md) for the customer ID, Android app ID, employee or asset ID, `S2S_BASE_URL` and a session request example. Your backend holds the customer credentials.
 
-Choose an Android sample. Each project builds independently from this checkout and runs a local simulation by default. For sandbox testing, [download the Maven ZIP](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.4/location-sdk-1.0.4-maven.zip) and [follow the installation guide](docs/integration.md#1-install-the-sandbox-sdk).
+Choose an Android sample. Each project builds independently from this checkout and runs a local simulation by default. For sandbox testing, [download the Maven ZIP](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.5/location-sdk-1.0.5-maven.zip) and [follow the installation guide](docs/integration.md#1-install-the-sandbox-sdk).
 
-**Sandbox only.** [Release v1.0.4](https://github.com/Kaptune/trackolap-location-sdk-android/releases/tag/v1.0.4) includes the [standalone AAR](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.4/location-sdk-1.0.4.aar) and [SHA-256 checksums](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.4/SHA256SUMS). Use the Maven ZIP for all four samples. The binary includes the sandbox hostname and public verification keys. Production tracking is disabled.
+**Sandbox only.** [Release v1.0.5](https://github.com/Kaptune/trackolap-location-sdk-android/releases/tag/v1.0.5) includes the [standalone AAR](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.5/location-sdk-1.0.5.aar) and [SHA-256 checksums](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.5/SHA256SUMS). Use the Maven ZIP for all four samples. The binary includes the sandbox hostname and public verification keys. Production tracking is disabled.
 
-**Sandbox rollout** requires server support for version 1.0.4. Confirm access before live testing. Earlier punches stay queued until the server authorizes delivery.
+Version 1.0.5 adds `installation.sdkVersion` and `installation.toJson()` for login and [automatic token renewal](docs/onboarding.md#automatic-token-renewal).
+
+**Sandbox rollout** requires server support for version 1.0.5. Confirm version support before upgrading an installation with pending data. Version 1.0.4 may clear pending events on repeated authentication failures. Version 1.0.5 retains them on HTTP 401. Earlier punches stay queued until the server authorizes delivery.
 
 | Framework | Get started | Source |
 | --- | --- | --- |
@@ -54,7 +56,7 @@ Open **TrackOlap Location**. Choose **Initialize SDK** to begin OUT and paused. 
 
 ## Connect the native Android sandbox
 
-1. Extract the [Maven ZIP](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.4/location-sdk-1.0.4-maven.zip) outside this checkout. Contact TrackOlap for sandbox enrollment before testing real tracking.
+1. Extract the [Maven ZIP](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.5/location-sdk-1.0.5-maven.zip) outside this checkout. Contact TrackOlap for sandbox enrollment before testing real tracking.
 2. From `sample-android`, point Gradle at the directory containing the top-level `com/` folder. Use an absolute path.
 
    ```sh
