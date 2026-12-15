@@ -26,7 +26,7 @@ Use `init()` in place of the legacy `start()` alias. In preview, initialize and 
 
 The samples poll local status and attendance while visible. This reads a status string in memory. It never requests GPS coordinates or starts network refreshes. The native SDK handles tracking and the foreground notification independently of the framework UI.
 
-Handle rejected calls using the error code. `SIGN_IN_REQUIRED` means no native user is connected. For `FOREGROUND_REQUIRED`, return to a visible activity. For `BUSY`, wait for the current action. Refresh only an existing session. Never start again while one is open.
+Handle rejected calls using the error code. `SIGN_IN_REQUIRED` means no native user is connected. For `FOREGROUND_REQUIRED`, return to a visible activity. For `BUSY`, wait for the current action. Refresh only an existing session. Calling `init()` again returns the current status without resetting the session, attendance or local stop. [Pending uploads](integration.md#pending-uploads) can continue after collection stops.
 
 ## Connect a sandbox build
 

@@ -10,6 +10,8 @@ final class Engine {
     private boolean reviewing;
     private LocationBridge.Reply logoutReply;
 
+    boolean active() { return open && logoutReply == null; }
+
     void alert(int code, LocationBridge.Reply reply) {
         if (!open || logoutReply != null) { reply.error("NO_SESSION"); return; }
         reply.success(TrackOlapLocation.sendAlert(code) ? "SUBMITTED" : "UNAVAILABLE");
@@ -42,6 +44,7 @@ final class Engine {
                 }
                 return;
         }
+        if (method.equals("init") && active()) { reply.success(status); return; }
         if (reviewing || logoutReply != null) { reply.error("BUSY"); return; }
         switch (method) {
             case "requestPermissions":
@@ -57,7 +60,6 @@ final class Engine {
                 }
                 return;
             case "init":
-                if (open) { reply.error("ALREADY_STARTED"); return; }
                 PartnerSession user = PartnerSession.current;
                 if (user == null) { reply.error("SIGN_IN_REQUIRED"); return; }
                 TrackOlapLocation.init(activity, TrackOlapLocation.Environment.SANDBOX,

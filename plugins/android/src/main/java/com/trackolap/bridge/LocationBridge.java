@@ -22,7 +22,7 @@ public final class LocationBridge {
     public static void call(Activity activity, String method, Number code, Reply reply) {
         new Handler(Looper.getMainLooper()).post(() -> {
             String action = method.equals("start") ? "init" : method;
-            if ((action.equals("init") || action.equals("startTracking")
+            if (((action.equals("init") && !engine.active()) || action.equals("startTracking")
                     || action.equals("requestPermissions") || action.equals("refresh"))
                     && (activity == null || activity.isFinishing() || activity.isDestroyed()
                         || !activity.hasWindowFocus())) {

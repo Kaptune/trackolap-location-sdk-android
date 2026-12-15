@@ -20,7 +20,7 @@ final class Engine {
             case "requestPermissions": reply.success("SIMULATED"); return;
             case "punchState": reply.success(active() ? (in ? "IN" : "OUT") : "UNKNOWN"); return;
             case "init":
-                if (active()) { reply.error("ALREADY_STARTED"); return; }
+                if (active()) break;
                 in = false;
                 stopped = false;
                 status = "PAUSED";
@@ -46,7 +46,7 @@ final class Engine {
         reply.success(status);
     }
 
-    private boolean active() {
+    boolean active() {
         return status.equals("TRACKING") || status.equals("PAUSED");
     }
 }

@@ -4,9 +4,15 @@
 
 The preview requests no permissions. The following behavior applies when the SDK is present.
 
+## What happens when the app calls `startTracking()`?
+
+Call `init()` first. On Android, `startTracking(activity)` immediately returns the latest attendance state. Before initialization it returns `UNKNOWN` and starts nothing. An IN result alone does not confirm tracking. Wait for `onStatus(TRACKING)`. The framework plugins return a status string and reject a start before initialization with `NO_SESSION`.
+
+While OUT, the SDK waits for an authorized IN heartbeat. With an enabled grant, the default permission flow can open on a visible screen. If the user declines, GPS stays off and the listener receives `PERMISSION_REQUIRED`. Offer a user-initiated retry with `requestPermissions`. A duplicate `init()` leaves the decision unchanged. Host-managed integrations provide their own prompts.
+
 ## Consent and Android prompts
 
-Explain who receives locations, when tracking is active and how to stop it. Let the user choose when to begin. In the default `SDK_MANAGED` mode the SDK presents its permission flow when an authorized session needs it. To review permissions first or retry after a denial, call this from a user action on a visible activity.
+Explain who receives locations, when tracking is active, how to stop collection and when saved locations and alerts may upload after a shift. If the app restarts while OUT, the SDK can ask to send saved events. Agreeing to this request does not authorize new location collection. Let the user choose when to begin. In the default `SDK_MANAGED` mode the SDK presents its permission flow when an authorized session needs it. To review permissions first or retry after a denial, call this from a user action on a visible activity.
 
 ```java
 TrackOlapLocation.requestPermissions(activity, result -> {

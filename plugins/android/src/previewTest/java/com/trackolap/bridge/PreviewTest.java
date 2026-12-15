@@ -32,7 +32,8 @@ public class PreviewTest implements LocationBridge.Reply {
         assertEquals("PAUSED", invoke("simulatePunch"));
         assertEquals("PAUSED", invoke("simulatePunch"));
         assertEquals("TRACKING", invoke("startTracking"));
-        assertEquals("error:ALREADY_STARTED", invoke("init"));
+        assertEquals("TRACKING", invoke("init"));
+        assertEquals("IN", invoke("punchState"));
         assertEquals("PAUSED", invoke("simulatePunch"));
         assertEquals("PAUSED", invoke("refresh"));
         assertEquals("TRACKING", invoke("simulatePunch"));

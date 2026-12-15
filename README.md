@@ -1,10 +1,12 @@
 # TrackOlap Location SDK for Android
 
-**Version 1.0.3** · Android 7.0 (API 24) and later
+**Version 1.0.4** · Android 7.0 (API 24) and later
 
-Choose an Android sample. Each project builds independently from this checkout and runs a local simulation by default. For sandbox testing, [download the Maven ZIP](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.3/location-sdk-1.0.3-maven.zip) and [follow the installation guide](docs/integration.md#1-install-the-sandbox-sdk).
+Choose an Android sample. Each project builds independently from this checkout and runs a local simulation by default. For sandbox testing, [download the Maven ZIP](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.4/location-sdk-1.0.4-maven.zip) and [follow the installation guide](docs/integration.md#1-install-the-sandbox-sdk).
 
-**Sandbox only.** [Release v1.0.3](https://github.com/Kaptune/trackolap-location-sdk-android/releases/tag/v1.0.3) includes the [standalone AAR](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.3/location-sdk-1.0.3.aar) and [SHA-256 checksums](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.3/SHA256SUMS). Use the Maven ZIP for all four samples. The binary includes the sandbox hostname and public verification keys. Production tracking is disabled.
+**Sandbox only.** [Release v1.0.4](https://github.com/Kaptune/trackolap-location-sdk-android/releases/tag/v1.0.4) includes the [standalone AAR](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.4/location-sdk-1.0.4.aar) and [SHA-256 checksums](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.4/SHA256SUMS). Use the Maven ZIP for all four samples. The binary includes the sandbox hostname and public verification keys. Production tracking is disabled.
+
+**Sandbox rollout** requires server support for version 1.0.4. Confirm access before live testing. Earlier punches stay queued until the server authorizes delivery.
 
 | Framework | Get started | Source |
 | --- | --- | --- |
@@ -25,9 +27,9 @@ The three framework plugins share an [Android bridge](plugins/android). They are
 
 | Android call | What happens |
 | --- | --- |
-| `init(activity, environment, provider, listener)` | Validates the session and starts heartbeat polling. The first authorized heartbeat can start GPS if the employee is IN and tracking is enabled. |
+| `init(activity, environment, provider, listener)` | Validates the session and starts heartbeat polling. Repeated calls keep the existing session. The first authorized heartbeat can start GPS if the employee is IN and tracking is enabled. |
 | `startTracking(activity)` | Requests a fresh tracking decision. This also resumes tracking after a local stop when authorized. |
-| `endTracking()` | Stops tracking on this device. Heartbeats continue and the local stop stays in effect until the next start request in this session. |
+| `endTracking()` | Stops new collection. [Saved locations and alerts](docs/integration.md#pending-uploads) can still upload when authorized. Heartbeats continue and the local stop stays in effect until the next start request in this session. |
 | `refresh(activity)` | Rechecks the server after an attendance change. |
 | `logout()` | Ends the session, clears queued data and requests revocation. |
 
@@ -50,7 +52,7 @@ Open **TrackOlap Location**. Choose **Initialize SDK** to begin OUT and paused. 
 
 ## Connect the native Android sandbox
 
-1. Extract the [Maven ZIP](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.3/location-sdk-1.0.3-maven.zip) outside this checkout. Contact TrackOlap for sandbox enrollment before testing real tracking.
+1. Extract the [Maven ZIP](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.4/location-sdk-1.0.4-maven.zip) outside this checkout. Contact TrackOlap for sandbox enrollment before testing real tracking.
 2. From `sample-android`, point Gradle at the directory containing the top-level `com/` folder. Use an absolute path.
 
    ```sh
