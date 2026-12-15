@@ -1,16 +1,16 @@
 # TrackOlap Location SDK for Android
 
-**Version 1.0.5** · Android 7.0 (API 24) and later
+**Version 1.0.6** · Android 7.0 (API 24) and later
 
 **Connecting your own app?** See [Customer onboarding and authentication](docs/onboarding.md) for the customer ID, Android app ID, employee or asset ID, `S2S_BASE_URL` and a session request example. Your backend holds the customer credentials.
 
-Choose an Android sample. Each project builds independently from this checkout and runs a local simulation by default. For sandbox testing, [download the Maven ZIP](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.5/location-sdk-1.0.5-maven.zip) and [follow the installation guide](docs/integration.md#1-install-the-sandbox-sdk).
+Choose an Android sample. Each project builds independently from this checkout and runs a local simulation by default. For sandbox testing, [download the Maven ZIP](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.6/location-sdk-1.0.6-maven.zip) and [follow the installation guide](docs/integration.md#1-install-the-sandbox-sdk).
 
-**Sandbox only.** [Release v1.0.5](https://github.com/Kaptune/trackolap-location-sdk-android/releases/tag/v1.0.5) includes the [standalone AAR](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.5/location-sdk-1.0.5.aar) and [SHA-256 checksums](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.5/SHA256SUMS). Use the Maven ZIP for all four samples. The binary includes the sandbox hostname and public verification keys. Production tracking is disabled.
+**Sandbox only.** [Release v1.0.6](https://github.com/Kaptune/trackolap-location-sdk-android/releases/tag/v1.0.6) includes the [standalone AAR](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.6/location-sdk-1.0.6.aar) and [SHA-256 checksums](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.6/SHA256SUMS). Use the Maven ZIP for all four samples. The binary includes the sandbox hostname and public verification keys. Production tracking is disabled.
 
-Version 1.0.5 adds `installation.sdkVersion` and `installation.toJson()` for login and [automatic token renewal](docs/onboarding.md#automatic-token-renewal).
+Version 1.0.6 improves [permission recovery](docs/permissions.md), uses signed server time and adds [logout options for shared phones](docs/integration.md#4-stop-and-change-accounts). Users upgrading from 1.0.5 should expect one fresh consent review in SDK-managed mode.
 
-**Sandbox rollout** requires server support for version 1.0.5. Confirm version support before upgrading an installation with pending data. Version 1.0.4 may clear pending events on repeated authentication failures. Version 1.0.5 retains them on HTTP 401. Earlier punches stay queued until the server authorizes delivery.
+**Sandbox rollout** requires server support for version 1.0.6. Confirm version support before upgrading an installation with pending data. Version 1.0.4 may clear pending events on repeated authentication failures. Version 1.0.6 retains them on HTTP 401. Earlier punches stay queued until the server authorizes delivery.
 
 | Framework | Get started | Source |
 | --- | --- | --- |
@@ -35,7 +35,7 @@ The three framework plugins share an [Android bridge](plugins/android). They are
 | `startTracking(activity)` | Requests a fresh tracking decision. This also resumes tracking after a local stop when authorized. |
 | `endTracking()` | Stops new collection. [Saved locations and alerts](docs/integration.md#pending-uploads) can still upload when authorized. Heartbeats continue and the local stop stays in effect until the next start request in this session. |
 | `refresh(activity)` | Rechecks the server after an attendance change. |
-| `logout()` | Ends the session, clears queued data and requests revocation. |
+| `logout(context)` | Clears consent and pending data, even before initialization. An initialized session also requests revocation. |
 
 Attendance and tracking are separate. The host app records attendance. The SDK reports server IN/OUT and local tracking status. See [Android lifecycle and alerts](docs/integration.md#3-initialize-and-control-tracking), [sampling intervals](docs/integration.md#location-sampling) and [framework methods](docs/frameworks.md#api).
 
@@ -56,7 +56,7 @@ Open **TrackOlap Location**. Choose **Initialize SDK** to begin OUT and paused. 
 
 ## Connect the native Android sandbox
 
-1. Extract the [Maven ZIP](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.5/location-sdk-1.0.5-maven.zip) outside this checkout. Contact TrackOlap for sandbox enrollment before testing real tracking.
+1. Extract the [Maven ZIP](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.6/location-sdk-1.0.6-maven.zip) outside this checkout. Contact TrackOlap for sandbox enrollment before testing real tracking.
 2. From `sample-android`, point Gradle at the directory containing the top-level `com/` folder. Use an absolute path.
 
    ```sh

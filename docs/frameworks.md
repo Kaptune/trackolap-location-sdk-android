@@ -42,7 +42,7 @@ Handle rejected calls using the error code. `SIGN_IN_REQUIRED` means no native u
    ```
 
 4. Call `init()` once after disclosure and consent. Use `endTracking()` to pause locally and `startTracking()` to recheck authorization and resume. Display active tracking only when `status()` reports `TRACKING`. On terminal errors, log out before reconnecting. See [session status](permissions.md#session-status).
-5. Await `logout()` before changing accounts. Keep the original user's revocation path available until it completes. Handle [pending revocation](integration.md#4-stop-and-change-accounts). Reconnect after sign-in or process recreation.
+5. Await `logout()` before changing accounts. Before initialization, call it with an attached Android activity. Connect the previous employee’s native provider first if you need revocation through the SDK. Without a provider, a pre-init logout only schedules local cleanup and the host must revoke on its backend. Keep the original user's revocation path available until it completes. Handle [pending revocation](integration.md#4-stop-and-change-accounts). Reconnect after sign-in or process recreation.
 
 Keep service credentials on the backend and session tokens in native code. The plugin API accepts no tokens, keys, URLs or user identifiers. If you use Capacitor, load trusted app content only in the WebView that has access to this plugin.
 

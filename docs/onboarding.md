@@ -45,7 +45,7 @@ The [provider example](integration.md#2-connect-the-signed-in-user) passes `inst
   "certificateSha256": "<installation.certificateSha256>",
   "publicKey": "<installation.publicKey>",
   "id": "<installation.id>",
-  "sdkVersion": "1.0.5"
+  "sdkVersion": "1.0.6"
 }
 ```
 
@@ -96,6 +96,6 @@ Use the same server headers and prefix `${S2S_BASE_URL}/cust/1/api/partner/sdk/s
 | App restarts or resumes | Reuse a valid session for the same user and installation. A new `/create` can replace the existing session. |
 | Inspect a session | `GET /get` with header `id: <sessionId>`. Check the returned status and expiry. |
 | SDK automatically requests `renew=true` | Your backend calls `POST /refresh` with `{"refreshToken":"<current-refresh-token>"}`. Serialize renewals per session. On `REFRESHED`, save both replacement tokens together before returning the new access token. Reusing an old refresh token can revoke the session. |
-| User signs out or switches accounts | Call `logout()`. The provider asks your backend to `POST /revoke` with `{"sessionId":"<session-id>"}` for that installation. Retry failed revocation on your backend. |
+| User signs out or switches accounts | Call [`logout(context)`](integration.md#4-stop-and-change-accounts) on Android or await the framework’s `logout()`. The provider asks your backend to `POST /revoke` with `{"sessionId":"<session-id>"}` for that installation. Retry failed revocation on your backend. |
 
 Use `endTracking()` for a local stop while staying signed in. Logout clears pending data. An explicit access denial returns `null` from the Android provider. Throw `IOException` for a temporary network failure so the SDK can retry.

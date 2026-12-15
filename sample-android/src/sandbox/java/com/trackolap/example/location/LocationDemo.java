@@ -71,7 +71,7 @@ public final class LocationDemo extends DemoApplication implements TrackOlapLoca
         sessionOpen = false;
         needsLogout = false;
         message = getString(R.string.finishing);
-        TrackOlapLocation.logout();
+        TrackOlapLocation.logout(this);
         busy = true;
         render();
     }

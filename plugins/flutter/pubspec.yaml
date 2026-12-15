@@ -1,6 +1,6 @@
 name: trackolap_location
 description: Android bridge for the TrackOlap Location SDK.
-version: 1.0.5
+version: 1.0.6
 publish_to: none
 environment:
   sdk: '>=3.5.0 <4.0.0'

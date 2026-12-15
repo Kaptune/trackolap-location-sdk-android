@@ -24,6 +24,8 @@ public class DisconnectedTest implements LocationBridge.Reply {
             engine.call(null, action, this);
             assertEquals("error:NO_SESSION", result);
         }
+        engine.call(null, "logout", this);
+        assertEquals("error:FOREGROUND_REQUIRED", result);
         engine.alert(5, this);
         assertEquals("error:NO_SESSION", result);
     }

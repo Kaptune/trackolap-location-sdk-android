@@ -32,13 +32,24 @@ final class Engine {
             case "simulatePunch": reply.error("PREVIEW_ONLY"); return;
             case "logout":
                 if (logoutReply != null) { reply.error("BUSY"); return; }
+                if (!open && activity == null) { reply.error("FOREGROUND_REQUIRED"); return; }
+                PartnerSession previous = PartnerSession.current;
                 PartnerSession.current = null;
-                if (open) {
+                if (open || previous != null) {
                     status = "STOPPING";
                     logoutReply = reply;
-                    TrackOlapLocation.logout();
+                    if (!open) {
+                        TrackOlapLocation.logout(activity, TrackOlapLocation.Environment.SANDBOX,
+                                previous.provider, this::update);
+                    } else if (activity != null) {
+                        TrackOlapLocation.logout(activity);
+                    } else {
+                        // A session initialized in this process already holds its app context.
+                        TrackOlapLocation.logout();
+                    }
                 } else {
-                    TrackOlapLocation.logout();
+                    // No native provider after a cold start. The host must revoke on its backend.
+                    TrackOlapLocation.logout(activity);
                     status = "STOPPED";
                     reply.success(status);
                 }
