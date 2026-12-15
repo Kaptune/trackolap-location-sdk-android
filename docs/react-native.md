@@ -1,6 +1,6 @@
 # React Native on Android
 
-[Sample](../sample-react-native) · [TurboModule](../plugins/react-native) · [Shared API](frameworks.md)
+[Sample](../sample-react-native) · [TurboModule](../plugins/react-native) · [Shared API](frameworks.md) · [Customer onboarding](onboarding.md)
 
 Use Node.js 20.19.4, npm, JDK 21, Gradle 8.14.3, Android SDK Platform 36, NDK 27.1.12297006 and CMake 3.22.1. Set `ANDROID_HOME` and attach an arm64 or x86_64 Android 7.0+ device or emulator.
 

@@ -1,6 +1,6 @@
 # Flutter on Android
 
-[Sample](../sample-flutter) · [Flutter plugin](../plugins/flutter) · [Shared API](frameworks.md)
+[Sample](../sample-flutter) · [Flutter plugin](../plugins/flutter) · [Shared API](frameworks.md) · [Customer onboarding](onboarding.md)
 
 Use Flutter 3.41.9, JDK 21, Gradle 8.14.3, Android SDK Platform 36 and NDK 27.1.12297006. Set `ANDROID_HOME` and `FLUTTER_ROOT` to the Android and Flutter SDK directories. Put Flutter's `bin` directory on your path. Attach an Android 7.0+ device or emulator.
 

@@ -2,7 +2,11 @@ package com.trackolap.bridge;
 
 import com.trackolap.sdk.location.TrackOlapLocation.SessionProvider;
 
-/** Call connect from native code after sign-in, on the main thread. Logout clears the binding. */
+/**
+ * Call connect from native code after sign-in, on the main thread. Logout clears the binding.
+ * The SDK supplies the Android package. Configure the customer ID and S2S_BASE_URL on your
+ * backend as shown in docs/onboarding.md.
+ */
 public final class PartnerSession {
     final SessionProvider provider;
     static PartnerSession current;

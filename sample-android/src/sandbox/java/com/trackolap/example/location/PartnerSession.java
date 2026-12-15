@@ -11,7 +11,9 @@ final class PartnerSession {
     }
 
     static PartnerSession forSignedInUser() {
-        // Return a PartnerSession only after sign-in. See docs/integration.md for the provider contract.
+        // Return a PartnerSession only after sign-in. See docs/integration.md for the provider.
+        // Forward installation.packageName (Android app ID) and the other installation fields.
+        // Your backend supplies the customer ID and S2S_BASE_URL. See docs/onboarding.md.
         // Leaving this disconnected still lets you review the real SDK permission flow.
         return null;
     }

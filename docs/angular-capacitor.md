@@ -1,6 +1,6 @@
 # Angular + Capacitor on Android
 
-[Sample](../sample-angular-capacitor) · [Plugin](../plugins/capacitor) · [Shared API](frameworks.md)
+[Sample](../sample-angular-capacitor) · [Plugin](../plugins/capacitor) · [Shared API](frameworks.md) · [Customer onboarding](onboarding.md)
 
 Use Node.js 20.19 or later in the 20.x line, npm, JDK 21, Gradle 8.11.1 and Android SDK Platform 36. Set `ANDROID_HOME`. Run from the repository root with an Android 7.0+ device or emulator attached.
 
