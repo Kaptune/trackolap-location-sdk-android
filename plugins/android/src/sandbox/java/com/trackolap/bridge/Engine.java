@@ -10,9 +10,22 @@ final class Engine {
     private boolean reviewing;
     private LocationBridge.Reply logoutReply;
 
+    void alert(int code, LocationBridge.Reply reply) {
+        if (!open || logoutReply != null) { reply.error("NO_SESSION"); return; }
+        reply.success(TrackOlapLocation.sendAlert(code) ? "SUBMITTED" : "UNAVAILABLE");
+    }
+
     void call(Activity activity, String method, LocationBridge.Reply reply) {
         switch (method) {
             case "mode": reply.success("SANDBOX"); return;
+            case "punchState": reply.success(open ? TrackOlapLocation.punchState().name() : "UNKNOWN"); return;
+            case "endTracking":
+                if (!open) { reply.error("NO_SESSION"); return; }
+                if (logoutReply != null) { reply.error("BUSY"); return; }
+                TrackOlapLocation.endTracking();
+                status = "PAUSED";
+                reply.success(status);
+                return;
             case "status": reply.success(status); return;
             case "simulatePunch": reply.error("PREVIEW_ONLY"); return;
             case "logout":
@@ -43,14 +56,18 @@ final class Engine {
                     throw failure;
                 }
                 return;
-            case "start":
+            case "init":
                 if (open) { reply.error("ALREADY_STARTED"); return; }
                 PartnerSession user = PartnerSession.current;
                 if (user == null) { reply.error("SIGN_IN_REQUIRED"); return; }
-                TrackOlapLocation.start(activity, TrackOlapLocation.Environment.SANDBOX,
+                TrackOlapLocation.init(activity, TrackOlapLocation.Environment.SANDBOX,
                         user.provider, this::update);
                 open = true;
                 status = "CONNECTING";
+                break;
+            case "startTracking":
+                if (!open) { reply.error("NO_SESSION"); return; }
+                TrackOlapLocation.startTracking(activity);
                 break;
             case "refresh":
                 if (!open) { reply.error("NO_SESSION"); return; }

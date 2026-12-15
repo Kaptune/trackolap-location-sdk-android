@@ -13,8 +13,12 @@ void main() {
       return {
         'mode': 'PREVIEW',
         'status': 'IDLE',
-        'start': 'TRACKING',
-        'simulatePunch': 'PAUSED',
+        'punchState': calls.contains('simulatePunch') ? 'IN' : 'OUT',
+        'init': 'PAUSED',
+        'simulatePunch': 'TRACKING',
+        'endTracking': 'PAUSED',
+        'startTracking': 'TRACKING',
+        'refresh': 'TRACKING',
         'logout': 'STOPPED'
       }[call.method];
     });
@@ -23,9 +27,12 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Review permissions'), findsNothing);
     for (final label in [
-      'Start simulation',
-      'Simulate punch-out',
-      'End simulation'
+      'Initialize SDK',
+      'Simulate punch-in',
+      'End tracking',
+      'Start tracking',
+      'Refresh heartbeat',
+      'Sign out'
     ]) {
       await tester.ensureVisible(find.text(label));
       await tester.tap(find.text(label));
@@ -34,8 +41,16 @@ void main() {
     expect(find.text('STOPPED'), findsOneWidget);
     expect(
         calls,
-        containsAllInOrder(
-            ['mode', 'status', 'start', 'simulatePunch', 'logout']));
+        containsAllInOrder([
+          'mode',
+          'status',
+          'init',
+          'simulatePunch',
+          'endTracking',
+          'startTracking',
+          'refresh',
+          'logout'
+        ]));
     await tester.pumpWidget(const SizedBox());
   });
 }

@@ -10,6 +10,7 @@ import { TrackOlapLocation as sdk } from 'trackolap-location-capacitor';
 class LocationDemo implements OnInit, OnDestroy {
   mode = signal('');
   status = signal('IDLE');
+  attendance = signal('UNKNOWN');
   note = signal('');
   busy = signal(false);
   private timer?: ReturnType<typeof setInterval>;
@@ -27,24 +28,32 @@ class LocationDemo implements OnInit, OnDestroy {
     try {
       const mode = await sdk.mode();
       this.status.set(await sdk.status());
+      this.attendance.set(await sdk.punchState());
       if (this.destroyed) return;
       this.mode.set(mode);
       this.timer = setInterval(() => {
         if (!this.busy() && !document.hidden) {
-          sdk.status().then(value => this.status.set(value)).catch(() => this.note.set('Status unavailable'));
+          Promise.all([sdk.status(), sdk.punchState()]).then(([value, punch]) => {
+            if (this.destroyed || this.busy()) return;
+            this.status.set(value);
+            this.attendance.set(punch);
+          }).catch(() => this.note.set('Status unavailable'));
         }
       }, 1500);
     } catch { this.note.set('Android plugin unavailable'); }
   }
 
-  async run(action: 'requestPermissions' | 'start' | 'simulatePunch' | 'refresh' | 'logout') {
+  async run(action: 'requestPermissions' | 'init' | 'startTracking' | 'endTracking' | 'simulatePunch' | 'refresh' | 'logout') {
     if (this.busy()) return;
     this.busy.set(true);
     this.note.set('');
     try {
       const result = await sdk[action]();
       if (action === 'requestPermissions') this.note.set(result);
-      else this.status.set(result);
+      else {
+        this.status.set(result);
+        this.attendance.set(await sdk.punchState());
+      }
     } catch (error) {
       this.note.set(error instanceof Error ? error.message : 'Action unavailable');
     } finally { this.busy.set(false); }

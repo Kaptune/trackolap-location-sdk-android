@@ -1,10 +1,10 @@
 # TrackOlap Location SDK for Android
 
-**Version 1.0.2** · Android 7.0 (API 24) and later
+**Version 1.0.3** · Android 7.0 (API 24) and later
 
-Choose an Android sample. Each project builds independently from this checkout and runs a local simulation by default. For sandbox testing, [download the Maven ZIP](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.2/location-sdk-1.0.2-maven.zip) and [follow the installation guide](docs/integration.md#1-install-the-sandbox-sdk).
+Choose an Android sample. Each project builds independently from this checkout and runs a local simulation by default. For sandbox testing, [download the Maven ZIP](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.3/location-sdk-1.0.3-maven.zip) and [follow the installation guide](docs/integration.md#1-install-the-sandbox-sdk).
 
-**Sandbox only.** [Release v1.0.2](https://github.com/Kaptune/trackolap-location-sdk-android/releases/tag/v1.0.2) includes the [standalone AAR](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.2/location-sdk-1.0.2.aar) and [SHA-256 checksums](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.2/SHA256SUMS). Use the Maven ZIP for all four samples. The binary includes the sandbox hostname and public verification keys. Production tracking is disabled.
+**Sandbox only.** [Release v1.0.3](https://github.com/Kaptune/trackolap-location-sdk-android/releases/tag/v1.0.3) includes the [standalone AAR](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.3/location-sdk-1.0.3.aar) and [SHA-256 checksums](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.3/SHA256SUMS). Use the Maven ZIP for all four samples. The binary includes the sandbox hostname and public verification keys. Production tracking is disabled.
 
 | Framework | Get started | Source |
 | --- | --- | --- |
@@ -21,6 +21,18 @@ The three framework plugins share an [Android bridge](plugins/android). They are
 | What you need | Android build tools | Maven ZIP, then an authenticated host app and approved enrollment for tracking |
 | Location and network | No location permission or location collection | Can send real device locations while the app is minimized |
 
+## Tracking controls
+
+| Android call | What happens |
+| --- | --- |
+| `init(activity, environment, provider, listener)` | Validates the session and starts heartbeat polling. The first authorized heartbeat can start GPS if the employee is IN and tracking is enabled. |
+| `startTracking(activity)` | Requests a fresh tracking decision. This also resumes tracking after a local stop when authorized. |
+| `endTracking()` | Stops tracking on this device. Heartbeats continue and the local stop stays in effect until the next start request in this session. |
+| `refresh(activity)` | Rechecks the server after an attendance change. |
+| `logout()` | Ends the session, clears queued data and requests revocation. |
+
+Attendance and tracking are separate. The host app records attendance. The SDK reports server IN/OUT and local tracking status. See [Android lifecycle and alerts](docs/integration.md#3-initialize-and-control-tracking), [sampling intervals](docs/integration.md#location-sampling) and [framework methods](docs/frameworks.md#api).
+
 ## Run the native preview
 
 Use JDK 17 or 21, Gradle 8.11.1 and Android SDK Platform 36. Set `ANDROID_HOME` to your Android SDK directory. Use an emulator or device running Android 7.0 (API 24) or later.
@@ -34,11 +46,11 @@ gradle installDebug
 
 The first build needs internet access to download dependencies. The installed preview runs offline. If you prefer Android Studio, run `gradle wrapper --gradle-version 8.11.1` locally, then open the `sample-android` directory.
 
-Open **TrackOlap Location** and tap **Start simulation**. Simulate a punch-out, punch back in, then end the simulation. The preview keeps state in memory and makes no SDK calls.
+Open **TrackOlap Location**. Choose **Initialize SDK** to begin OUT and paused. Tap **Simulate punch-in** to begin tracking. Tap **End tracking** and confirm attendance stays IN. Tap **Start tracking** to resume, then **Sign out**. The simulation runs entirely in memory.
 
 ## Connect the native Android sandbox
 
-1. Extract the [Maven ZIP](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.2/location-sdk-1.0.2-maven.zip) outside this checkout. Contact TrackOlap for sandbox enrollment before testing real tracking.
+1. Extract the [Maven ZIP](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.3/location-sdk-1.0.3-maven.zip) outside this checkout. Contact TrackOlap for sandbox enrollment before testing real tracking.
 2. From `sample-android`, point Gradle at the directory containing the top-level `com/` folder. Use an absolute path.
 
    ```sh
@@ -46,7 +58,7 @@ Open **TrackOlap Location** and tap **Start simulation**. Simulate a punch-out, 
    gradle -PtrackolapMavenDir="/absolute/path/to/maven" installDebug
    ```
 
-3. Open the app labeled **SANDBOX**. **Review permissions** works before sign-in. **Start sandbox tracking** stays disconnected until you implement [PartnerSession](sample-android/src/sandbox/java/com/trackolap/example/location/PartnerSession.java) in your private app and complete enrollment.
+3. Open the app labeled **SANDBOX**. **Review permissions** works before sign-in. **Initialize SDK** stays disconnected until you implement [PartnerSession](sample-android/src/sandbox/java/com/trackolap/example/location/PartnerSession.java) in your private app and complete enrollment.
 
 The Gradle property selects the [sandbox code](sample-android/src/sandbox/java/com/trackolap/example/location/LocationDemo.java) instead of the [simulation](sample-android/src/preview/java/com/trackolap/example/location/LocationDemo.java). Omit the property to return to the preview. Each mode installs under a different application ID.
 

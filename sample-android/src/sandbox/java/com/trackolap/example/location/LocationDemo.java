@@ -6,7 +6,7 @@ import com.trackolap.sdk.location.TrackOlapLocation;
 import com.trackolap.sdk.location.TrackOlapLocation.Status;
 
 /** This source set compiles only when the partner supplies the SDK Maven directory. */
-public final class LocationDemo extends DemoApplication {
+public final class LocationDemo extends DemoApplication implements TrackOlapLocation.Listener {
     private boolean sessionOpen;
     private boolean busy;
     private boolean needsLogout;
@@ -15,8 +15,9 @@ public final class LocationDemo extends DemoApplication {
     @Override boolean sandbox() { return true; }
 
     @Override void render() {
-        show(message == null ? getString(R.string.idle) : message,
-                sessionOpen ? R.string.refresh : R.string.start, sessionOpen, busy || needsLogout);
+        String status = message == null ? getString(R.string.idle) : message;
+        if (sessionOpen) status = getString(R.string.attendance, status, TrackOlapLocation.punchState().name());
+        show(status, sessionOpen ? R.string.refresh : R.string.initialize, sessionOpen, busy || needsLogout);
     }
 
     @Override void review(Activity activity) {
@@ -46,14 +47,26 @@ public final class LocationDemo extends DemoApplication {
                 getString(R.string.notification_title), getString(R.string.notification_text),
                 R.drawable.ic_pin, MainActivity.class);
         message = getString(R.string.starting);
-        TrackOlapLocation.start(activity, TrackOlapLocation.Environment.SANDBOX,
-                session.provider, this::onStatus,
+        TrackOlapLocation.init(activity, TrackOlapLocation.Environment.SANDBOX,
+                session.provider, this,
                 TrackOlapLocation.PermissionMode.SDK_MANAGED, notification);
         sessionOpen = true;
         render();
     }
 
-    @Override void stop() {
+    @Override void startTracking(Activity activity) {
+        if (sessionOpen && !busy && !needsLogout) TrackOlapLocation.startTracking(activity);
+    }
+
+    @Override void endTracking() {
+        if (sessionOpen) TrackOlapLocation.endTracking();
+    }
+
+    @Override public void onPunchStateChanged(TrackOlapLocation.PunchState state) {
+        render();
+    }
+
+    @Override void logout() {
         if (!sessionOpen) return;
         sessionOpen = false;
         needsLogout = false;
@@ -63,7 +76,7 @@ public final class LocationDemo extends DemoApplication {
         render();
     }
 
-    private void onStatus(Status status) {
+    @Override public void onStatus(Status status) {
         if (!sessionOpen) {
             busy = false;
         } else {

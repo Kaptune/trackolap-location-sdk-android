@@ -12,13 +12,19 @@ public class DisconnectedTest implements LocationBridge.Reply {
         Engine engine = new Engine();
         engine.call(null, "mode", this);
         assertEquals("SANDBOX", result);
-        engine.call(null, "start", this);
+        engine.call(null, "init", this);
         assertEquals("error:SIGN_IN_REQUIRED", result);
         engine.call(null, "simulatePunch", this);
         assertEquals("error:PREVIEW_ONLY", result);
         engine.call(null, "status", this);
         assertEquals("IDLE", result);
-        engine.call(null, "refresh", this);
+        engine.call(null, "punchState", this);
+        assertEquals("UNKNOWN", result);
+        for (String action : new String[]{"startTracking", "endTracking", "refresh"}) {
+            engine.call(null, action, this);
+            assertEquals("error:NO_SESSION", result);
+        }
+        engine.alert(5, this);
         assertEquals("error:NO_SESSION", result);
     }
 }

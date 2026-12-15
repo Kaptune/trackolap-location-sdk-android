@@ -32,4 +32,15 @@ const mode = await TrackOlapLocation.mode();
 const status = await TrackOlapLocation.status();
 ```
 
-See [App.tsx](../sample-react-native/App.tsx) for the permission, start, refresh and stop actions.
+Bind these handlers to separate actions after connecting native sign-in.
+
+```ts
+const initialize = () => TrackOlapLocation.init();
+const start = () => TrackOlapLocation.startTracking();
+const stop = () => TrackOlapLocation.endTracking();
+const signOut = () => TrackOlapLocation.logout();
+```
+
+Read `TrackOlapLocation.punchState()` for attendance and `TrackOlapLocation.status()` for tracking. An enabled heartbeat can start tracking after initialization. Ending tracking leaves attendance unchanged. See the [plugin lifecycle](frameworks.md#api).
+
+See [App.tsx](../sample-react-native/App.tsx) for the initialization, tracking controls and logout.

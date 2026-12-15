@@ -30,11 +30,16 @@ public class PreviewTest {
         controller.recreate();
         MainActivity screen = controller.get();
         TextView status = screen.findViewById(R.id.status);
-        assertEquals(screen.getString(R.string.active), status.getText().toString());
+        assertEquals("Paused\nAttendance · OUT", status.getText().toString());
         screen.findViewById(R.id.action).performClick();
-        assertEquals(screen.getString(R.string.paused), status.getText().toString());
+        assertEquals("Tracking\nAttendance · IN", status.getText().toString());
+        screen.findViewById(R.id.end_tracking).performClick();
+        assertEquals("Paused\nAttendance · IN", status.getText().toString());
         screen.findViewById(R.id.action).performClick();
-        assertEquals(screen.getString(R.string.active), status.getText().toString());
+        screen.findViewById(R.id.action).performClick();
+        assertEquals("Paused\nAttendance · IN", status.getText().toString());
+        screen.findViewById(R.id.start_tracking).performClick();
+        assertEquals("Tracking\nAttendance · IN", status.getText().toString());
         screen.findViewById(R.id.end).performClick();
         assertEquals(screen.getString(R.string.stopped), status.getText().toString());
     }

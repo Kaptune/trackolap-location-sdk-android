@@ -41,4 +41,15 @@ Future<String> readSession() async {
 }
 ```
 
+Bind these handlers to separate actions after connecting native sign-in.
+
+```dart
+Future<String> initialize() => TrackOlapLocation.init();
+Future<String> start() => TrackOlapLocation.startTracking();
+Future<String> stop() => TrackOlapLocation.endTracking();
+Future<String> signOut() => TrackOlapLocation.logout();
+```
+
+Read `TrackOlapLocation.punchState()` for attendance and `TrackOlapLocation.status()` for tracking. An enabled heartbeat can start tracking after initialization. Ending tracking leaves attendance unchanged. See the [plugin lifecycle](frameworks.md#api).
+
 See [the widget](../sample-flutter/lib/main.dart) for permission review and session controls. The [widget test](../sample-flutter/test/session_test.dart) uses a mock channel and no real locations.

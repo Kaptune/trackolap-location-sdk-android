@@ -37,11 +37,17 @@
         </LinearLayout>
         <Button android:id="@+id/action" style="@style/ActionButton"
             android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <Button android:id="@+id/start_tracking" style="@style/ActionButton"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/start_tracking" />
+        <Button android:id="@+id/end_tracking" style="?android:attr/borderlessButtonStyle"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textAllCaps="false" android:text="@string/end_tracking" />
         <Button android:id="@+id/review" style="?android:attr/borderlessButtonStyle"
             android:layout_width="match_parent" android:layout_height="wrap_content"
             android:textAllCaps="false" android:text="@string/permissions" />
         <Button android:id="@+id/end" style="?android:attr/borderlessButtonStyle"
             android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:textColor="#98372D" android:textAllCaps="false" />
+            android:text="@string/sign_out" android:textColor="#98372D" android:textAllCaps="false" />
     </LinearLayout>
 </ScrollView>

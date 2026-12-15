@@ -27,7 +27,7 @@ class SessionPage extends StatefulWidget {
 
 class _SessionPageState extends State<SessionPage> {
   Timer? timer;
-  String mode = '', status = 'IDLE', note = '';
+  String mode = '', status = 'IDLE', attendance = 'UNKNOWN', note = '';
   bool busy = false;
 
   @override
@@ -40,10 +40,12 @@ class _SessionPageState extends State<SessionPage> {
     try {
       final selected = await TrackOlapLocation.mode();
       final current = await TrackOlapLocation.status();
+      final punch = await TrackOlapLocation.punchState();
       if (!mounted) return;
       setState(() {
         mode = selected;
         status = current;
+        attendance = punch;
       });
       timer = Timer.periodic(const Duration(milliseconds: 1500), (_) async {
         if (busy ||
@@ -51,8 +53,13 @@ class _SessionPageState extends State<SessionPage> {
           return;
         try {
           final value = await TrackOlapLocation.status();
-          if (mounted && !busy && status != value)
-            setState(() => status = value);
+          final state = await TrackOlapLocation.punchState();
+          if (mounted && !busy && (status != value || attendance != state)) {
+            setState(() {
+              status = value;
+              attendance = state;
+            });
+          }
         } on PlatformException {
           if (mounted) setState(() => note = 'Status unavailable');
         }
@@ -78,8 +85,10 @@ class _SessionPageState extends State<SessionPage> {
     });
     try {
       final value = await action();
+      final state = await TrackOlapLocation.punchState();
       if (!mounted) return;
       setState(() {
+        attendance = state;
         if (review) {
           note = value;
         } else {
@@ -119,7 +128,7 @@ class _SessionPageState extends State<SessionPage> {
               Text(
                   preview
                       ? 'Simulate a shift on this device. No location is collected or sent.'
-                      : 'Use an approved test account. Tracking can send real locations while the app is minimized.',
+                      : 'Use a test account. An enabled heartbeat can start sharing real locations and device alerts, even while minimized.',
                   style: theme.bodyLarge),
             Container(
               decoration: BoxDecoration(
@@ -134,6 +143,7 @@ class _SessionPageState extends State<SessionPage> {
                     Semantics(
                         liveRegion: true,
                         child: Text(status, style: theme.titleLarge)),
+                    if (active) Text('Attendance · $attendance'),
                   ]),
             ),
             if (mode.isNotEmpty) ...[
@@ -142,18 +152,34 @@ class _SessionPageState extends State<SessionPage> {
                 onPressed: busy
                     ? null
                     : () => run(!active
-                        ? TrackOlapLocation.start
+                        ? TrackOlapLocation.init
                         : preview
                             ? TrackOlapLocation.simulatePunch
-                            : TrackOlapLocation.refresh),
+                            : TrackOlapLocation.startTracking),
                 child: Text(!active
-                    ? (preview ? 'Start simulation' : 'Start sandbox tracking')
+                    ? 'Initialize SDK'
                     : !preview
-                        ? 'Refresh session'
-                        : status == 'PAUSED'
-                            ? 'Simulate punch-in'
-                            : 'Simulate punch-out'),
+                        ? 'Start tracking'
+                        : attendance == 'IN'
+                            ? 'Simulate punch-out'
+                            : 'Simulate punch-in'),
               ),
+              if (active && preview)
+                TextButton(
+                    onPressed: busy
+                        ? null
+                        : () => run(TrackOlapLocation.startTracking),
+                    child: const Text('Start tracking')),
+              if (active) ...[
+                TextButton(
+                    onPressed:
+                        busy ? null : () => run(TrackOlapLocation.endTracking),
+                    child: const Text('End tracking')),
+                TextButton(
+                    onPressed:
+                        busy ? null : () => run(TrackOlapLocation.refresh),
+                    child: const Text('Refresh heartbeat')),
+              ],
               if (!preview)
                 TextButton(
                     onPressed: busy
@@ -167,8 +193,7 @@ class _SessionPageState extends State<SessionPage> {
                         foregroundColor: const Color(0xff98372d)),
                     onPressed:
                         busy ? null : () => run(TrackOlapLocation.logout),
-                    child:
-                        Text(preview ? 'End simulation' : 'Stop and sign out')),
+                    child: const Text('Sign out')),
             ],
             Text(note),
           ]),

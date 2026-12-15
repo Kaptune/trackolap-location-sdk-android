@@ -5,6 +5,12 @@ interface AndroidBridge {
   mode(): Result;
   status(): Result;
   requestPermissions(): Result;
+  init(): Result;
+  startTracking(): Result;
+  endTracking(): Result;
+  punchState(): Result;
+  sendAlert(options: { code: number }): Result;
+  /** @deprecated Use init(). */
   start(): Result;
   refresh(): Result;
   logout(): Result;
@@ -18,6 +24,12 @@ export const TrackOlapLocation = {
   mode: () => native.mode().then(unwrap),
   status: () => native.status().then(unwrap),
   requestPermissions: () => native.requestPermissions().then(unwrap),
+  init: () => native.init().then(unwrap),
+  startTracking: () => native.startTracking().then(unwrap),
+  endTracking: () => native.endTracking().then(unwrap),
+  punchState: () => native.punchState().then(unwrap),
+  sendAlert: (code: number) => native.sendAlert({ code }).then(unwrap),
+  /** @deprecated Use init(). */
   start: () => native.start().then(unwrap),
   refresh: () => native.refresh().then(unwrap),
   logout: () => native.logout().then(unwrap),

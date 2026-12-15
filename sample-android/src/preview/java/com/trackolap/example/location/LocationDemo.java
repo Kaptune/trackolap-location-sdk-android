@@ -4,24 +4,39 @@ import android.app.Activity;
 
 /** Simulates UI transitions only. This build has no location or network permissions. */
 public final class LocationDemo extends DemoApplication {
-    private int state = R.string.idle;
+    private boolean open, in, stopped, signedOut;
 
     @Override boolean sandbox() { return false; }
 
     @Override void render() {
-        boolean active = state == R.string.active;
-        boolean paused = state == R.string.paused;
-        int label = active ? R.string.pause_preview : paused ? R.string.resume_preview : R.string.start_preview;
-        show(getString(state), label, active || paused, false);
+        if (!open) {
+            show(getString(signedOut ? R.string.stopped : R.string.idle), R.string.initialize, false, false);
+            return;
+        }
+        String status = getString(in && !stopped ? R.string.active : R.string.paused);
+        show(getString(R.string.attendance, status, in ? "IN" : "OUT"),
+                in ? R.string.pause_preview : R.string.resume_preview, true, false);
     }
 
     @Override void primary(Activity activity) {
-        state = state == R.string.active ? R.string.paused : R.string.active;
+        if (!open) open = true;
+        else in = !in;
         render();
     }
 
-    @Override void stop() {
-        state = R.string.stopped;
+    @Override void startTracking(Activity activity) {
+        stopped = false;
+        render();
+    }
+
+    @Override void endTracking() {
+        stopped = true;
+        render();
+    }
+
+    @Override void logout() {
+        open = in = stopped = false;
+        signedOut = true;
         render();
     }
 }

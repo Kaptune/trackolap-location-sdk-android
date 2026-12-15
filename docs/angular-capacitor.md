@@ -32,4 +32,15 @@ const mode = await TrackOlapLocation.mode();
 const status = await TrackOlapLocation.status();
 ```
 
+Bind these handlers to separate actions after connecting native sign-in.
+
+```ts
+const initialize = () => TrackOlapLocation.init();
+const start = () => TrackOlapLocation.startTracking();
+const stop = () => TrackOlapLocation.endTracking();
+const signOut = () => TrackOlapLocation.logout();
+```
+
+Read `TrackOlapLocation.punchState()` for attendance and `TrackOlapLocation.status()` for tracking. An enabled heartbeat can start tracking after initialization. Ending tracking leaves attendance unchanged. See the [plugin lifecycle](frameworks.md#api).
+
 See [the Angular component](../sample-angular-capacitor/src/main.ts) for user actions and status handling.

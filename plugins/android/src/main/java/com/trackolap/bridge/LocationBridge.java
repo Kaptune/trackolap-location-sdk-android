@@ -4,7 +4,7 @@ import android.app.Activity;
 import android.os.Handler;
 import android.os.Looper;
 
-/** The adapters exchange status names only. Never retain the activity or a JS runtime here. */
+/** Only status values and numeric alert codes cross the bridge. Never retain the activity or a JS runtime here. */
 public final class LocationBridge {
     public interface Reply {
         void success(String result);
@@ -16,15 +16,30 @@ public final class LocationBridge {
     private LocationBridge() {}
 
     public static void call(Activity activity, String method, Reply reply) {
+        call(activity, method, null, reply);
+    }
+
+    public static void call(Activity activity, String method, Number code, Reply reply) {
         new Handler(Looper.getMainLooper()).post(() -> {
-            if ((method.equals("start") || method.equals("requestPermissions") || method.equals("refresh"))
+            String action = method.equals("start") ? "init" : method;
+            if ((action.equals("init") || action.equals("startTracking")
+                    || action.equals("requestPermissions") || action.equals("refresh"))
                     && (activity == null || activity.isFinishing() || activity.isDestroyed()
                         || !activity.hasWindowFocus())) {
                 reply.error("FOREGROUND_REQUIRED");
                 return;
             }
             try {
-                engine.call(activity, method, reply);
+                if (action.equals("sendAlert")) {
+                    if (code == null || code.doubleValue() != code.intValue()
+                            || (code.intValue() != -4 && (code.intValue() < 1 || code.intValue() > 11))) {
+                        reply.error("INVALID_ALERT");
+                        return;
+                    }
+                    engine.alert(code.intValue(), reply);
+                } else {
+                    engine.call(activity, action, reply);
+                }
             } catch (RuntimeException failure) {
                 reply.error("NATIVE_ERROR");
             }

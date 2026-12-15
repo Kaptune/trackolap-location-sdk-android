@@ -9,7 +9,7 @@ import android.widget.TextView;
 public final class MainActivity extends Activity {
     private LocationDemo demo;
     private TextView status;
-    private Button action, review, end;
+    private Button action, review, startTracking, endTracking, end;
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
@@ -20,13 +20,16 @@ public final class MainActivity extends Activity {
         end = findViewById(R.id.end);
         review = findViewById(R.id.review);
         action.setOnClickListener(v -> demo.primary(this));
-        end.setOnClickListener(v -> demo.stop());
+        startTracking = findViewById(R.id.start_tracking);
+        endTracking = findViewById(R.id.end_tracking);
+        startTracking.setOnClickListener(v -> demo.startTracking(this));
+        endTracking.setOnClickListener(v -> demo.endTracking());
+        end.setOnClickListener(v -> demo.logout());
         review.setOnClickListener(v -> demo.review(this));
         TextView mode = findViewById(R.id.mode);
         TextView note = findViewById(R.id.note);
         mode.setText(demo.sandbox() ? R.string.sandbox : R.string.preview);
         note.setText(demo.sandbox() ? R.string.sandbox_note : R.string.preview_note);
-        end.setText(demo.sandbox() ? R.string.stop : R.string.stop_preview);
         review.setVisibility(demo.sandbox() ? View.VISIBLE : View.GONE);
     }
 
@@ -45,6 +48,9 @@ public final class MainActivity extends Activity {
         action.setText(label);
         action.setEnabled(!busy);
         review.setEnabled(!busy);
+        startTracking.setVisibility(running ? View.VISIBLE : View.GONE);
+        startTracking.setEnabled(!busy);
+        endTracking.setVisibility(running ? View.VISIBLE : View.GONE);
         end.setVisibility(running ? View.VISIBLE : View.GONE);
     }
 }

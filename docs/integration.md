@@ -6,24 +6,24 @@ The Android SDK creates an installation identity. Your backend authenticates the
 
 ## 1. Install the sandbox SDK
 
-Download the [Maven ZIP](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.2/location-sdk-1.0.2-maven.zip) and [SHA256SUMS](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.2/SHA256SUMS) from [GitHub Releases](https://github.com/Kaptune/trackolap-location-sdk-android/releases/tag/v1.0.2). This build connects only to the TrackOlap sandbox. Selecting production returns `UNCONFIGURED`. Sandbox sessions can send real device locations, so use a test account with consent.
+Download the [Maven ZIP](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.3/location-sdk-1.0.3-maven.zip) and [SHA256SUMS](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.3/SHA256SUMS) from [GitHub Releases](https://github.com/Kaptune/trackolap-location-sdk-android/releases/tag/v1.0.3). This build connects only to the TrackOlap sandbox. Selecting production returns `UNCONFIGURED`. Sandbox sessions can send real device locations, so use a test account with consent.
 
 From the download directory, verify the ZIP and unpack it into a new directory.
 
 ```sh
-grep -F '  location-sdk-1.0.2-maven.zip' SHA256SUMS | shasum -a 256 -c - &&
-  unzip location-sdk-1.0.2-maven.zip -d trackolap-1.0.2
+grep -F '  location-sdk-1.0.3-maven.zip' SHA256SUMS | shasum -a 256 -c - &&
+  unzip location-sdk-1.0.3-maven.zip -d trackolap-1.0.3
 ```
 
-Use the absolute path of `trackolap-1.0.2` for `-PtrackolapMavenDir`. It should contain `com/trackolap/android/location-sdk/1.0.2/`. The [standalone AAR](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.2/location-sdk-1.0.2.aar) is for builds that manage dependencies separately. The Maven ZIP includes the same AAR, POM and Gradle module metadata. Use one installation method per build.
+Use the absolute path of `trackolap-1.0.3` for `-PtrackolapMavenDir`. It should contain `com/trackolap/android/location-sdk/1.0.3/`. The [standalone AAR](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.3/location-sdk-1.0.3.aar) is for builds that manage dependencies separately. The Maven ZIP includes the same AAR, POM and Gradle module metadata. Use one installation method per build.
 
-The Maven coordinate is `com.trackolap.android:location-sdk:1.0.2`. Keep the package directory intact so Gradle can resolve its dependency metadata. The sample [settings](../sample-android/settings.gradle) restrict this module to the supplied local repository. See [build.gradle](../sample-android/build.gradle) for the app dependency.
+The Maven coordinate is `com.trackolap.android:location-sdk:1.0.3`. Keep the package directory intact so Gradle can resolve its dependency metadata. The sample [settings](../sample-android/settings.gradle) restrict this module to the supplied local repository. See [build.gradle](../sample-android/build.gradle) for the app dependency.
 
 For an existing app, include the same exclusive repository configuration and add the dependency to your application module.
 
 ```groovy
 dependencies {
-    implementation 'com.trackolap.android:location-sdk:1.0.2'
+    implementation 'com.trackolap.android:location-sdk:1.0.3'
 }
 ```
 
@@ -33,7 +33,7 @@ Arrange sandbox approval for your actual application ID, signing certificate and
 
 For approval, share the installed app name, exact package name, signing certificate SHA-256 and sandbox installation ID through your private onboarding channel. To obtain the last three fields without starting tracking, call `TrackOlapLocation.installation(applicationContext, TrackOlapLocation.Environment.SANDBOX)` on a worker thread. Use `packageName`, `certificateSha256` and `id` from the result. The two digests already use unpadded base64url. Re-enroll after a reinstall that creates a new installation key.
 
-Version 1.0.2 requires no Play Integrity token, Cloud project number or debug/release flag. Remove the numeric argument from `start` and `PartnerSession.connect` when upgrading. Android Keystore request signing and server signature verification remain mandatory. Google Play services still provide fused location.
+Version 1.0.3 requires no Play Integrity token, Cloud project number or debug/release flag. Use `init` in place of `start` and omit the old numeric argument. The published Android `start` overloads remain deprecated aliases. Android Keystore request signing and server signature verification remain mandatory. Google Play services still provide fused location.
 
 ## 2. Connect the signed-in user
 
@@ -72,22 +72,58 @@ return new PartnerSession(provider);
 - Use the private TrackOlap onboarding contract to enroll the installation and obtain or renew its scoped token. Keep service credentials on the server. Return only the mobile session data the app needs.
 - Support idempotent revocation. Arrange durable retry for failures, including a way for the app to retry when the original request never reached your server.
 
-## 3. Start and refresh
+## 3. Initialize and control tracking
 
-Call the lifecycle methods on the main thread from a visible screen after sign-in and user disclosure. Start once per session. The SDK supports one active identity per process.
+After disclosure and sign-in, initialize once per session on the main thread from a visible activity. Keep your listener application-scoped. The SDK supports one identity at a time.
 
 ```java
-TrackOlapLocation.start(activity, TrackOlapLocation.Environment.SANDBOX,
+TrackOlapLocation.Listener listener = new TrackOlapLocation.Listener() {
+    @Override public void onStatus(TrackOlapLocation.Status status) {
+        // Update your tracking UI. Only TRACKING confirms active location updates.
+    }
+    @Override public void onPunchStateChanged(TrackOlapLocation.PunchState state) {
+        // Show IN, OUT, UNKNOWN or NOT_APPLICABLE (assets).
+    }
+};
+TrackOlapLocation.init(activity, TrackOlapLocation.Environment.SANDBOX,
         provider, listener);
 ```
 
-The default flow uses SDK-managed permissions. [LocationDemo](../sample-android/src/sandbox/java/com/trackolap/example/location/LocationDemo.java) shows how to customize the notification and receive status updates. Wait for `TRACKING` before displaying an active state. A successful sign-in alone does not establish tracking.
+Initialization starts session validation and automatic heartbeats without sampling location. A verified, enabled heartbeat can start tracking immediately, including the first response after sign-in. Employees must be IN. Consent, location access and an eligible foreground start are required. [LocationDemo](../sample-android/src/sandbox/java/com/trackolap/example/location/LocationDemo.java) shows SDK-managed permissions and a custom notification.
 
-The SDK rechecks on activity resume. Call `TrackOlapLocation.refresh(activity)` after your backend confirms a punch change or after your own permission flow. A refresh asks for current authorization. It does not record a punch.
+Wire each call to its own user action on the main thread.
+
+```java
+// Start or resume button
+startButton.setOnClickListener(v -> TrackOlapLocation.startTracking(activity));
+
+// End tracking button
+endButton.setOnClickListener(v -> TrackOlapLocation.endTracking());
+
+// Optional refresh after the host backend confirms an attendance change
+refreshButton.setOnClickListener(v -> TrackOlapLocation.refresh(activity));
+```
+
+- `startTracking(activity)` returns the last verified attendance immediately. The SDK rechecks authorization asynchronously. An OUT employee stays paused until an enabled IN heartbeat.
+- `endTracking()` stops local GPS and new uploads. Heartbeat continues. An in-flight upload may complete. During this session even an enabled heartbeat cannot undo the local stop until the app requests `startTracking(activity)` again.
+- A server OUT or disabled switch pauses tracking. A later enabled IN can resume it unless the app explicitly stopped tracking. The SDK rechecks on resume. Android can delay polling in a suspended process. Reinitialize after process death.
+- Use the host attendance workflow for punch changes. To display “Already IN”, read `TrackOlapLocation.punchState()` or handle `onPunchStateChanged`. Session and tracking calls never create attendance records.
+
+### Location sampling
+
+The server supplies the location interval in the signed heartbeat. There is no mobile interval setter. With the default settings the SDK requests high-accuracy updates every 30 seconds. After the first accepted fix, both 30 seconds and 20 metres of movement are required. Reported accuracy must be 40 metres or better. Android delivery can vary, and a stationary device may produce no new points.
+
+Heartbeat polling defaults to 60 seconds. It checks authorization and settings independently of GPS. A changed interval takes effect on the next valid heartbeat. `refresh(activity)` checks the server and does not force a new GPS fix.
+
+### Device alerts
+
+While tracking, the SDK listens for power, shutdown, airplane mode, battery and location-provider changes. Avoid sending these a second time. The host may submit quick boot off/on (8/9) or network off/on (10/11) using `TrackOlapLocation.sendAlert(activityCode)`. A true result means submitted for background processing. Eligibility is checked again before storage.
+
+Eligible alerts share the encrypted upload queue with location fixes. An alert may include the previous accepted fix from the current punch. It never requests a new location. Include these events in your disclosure and test only with authorized accounts.
 
 ## 4. Stop and change accounts
 
-Call `TrackOlapLocation.logout()` when the user stops the session and before switching users or environments. Keep the original user's revocation path available until the callback completes. Wait for the logout result before starting another session.
+Call `TrackOlapLocation.logout()` when the user signs out and before switching users or environments. Use `endTracking()` to stop tracking while staying signed in. Keep the original user's revocation path available until the callback completes. Wait for the logout result before starting another session.
 
 - `STOPPED` indicates that logout completed.
 - `REVOCATION_PENDING` means local tracking has stopped and server revocation still needs attention. Retry for the original installation.

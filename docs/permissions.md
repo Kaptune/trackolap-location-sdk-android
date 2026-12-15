@@ -10,7 +10,7 @@ Explain who receives locations, when tracking is active and how to stop it. Let 
 
 ```java
 TrackOlapLocation.requestPermissions(activity, result -> {
-    // Display the result. Wait for this callback before calling start().
+    // Display the result. Wait for this callback before calling init().
 });
 ```
 
@@ -27,7 +27,7 @@ The default manifest omits `ACCESS_BACKGROUND_LOCATION`. Starting a location for
 
 ## Ongoing notification
 
-During active tracking the SDK runs a location foreground service and posts an ongoing notification. The sandbox supplies its own title, text, icon and tap destination through [NotificationConfig](../sample-android/src/sandbox/java/com/trackolap/example/location/LocationDemo.java). Tapping the notification returns to the app where the user can stop the session.
+During active tracking the SDK runs a location foreground service and posts an ongoing notification. The sandbox supplies its own title, text, icon and tap destination through [NotificationConfig](../sample-android/src/sandbox/java/com/trackolap/example/location/LocationDemo.java). Tapping the notification returns to the app. Employees see IN while tracking. A separate paused notification can show IN or OUT while signed attendance remains valid. An IN employee can be paused locally. The SDK removes the attendance notice on expiry or logout while running. Android 7 may retain a paused notice after process death.
 
 Visibility depends on Android and user settings. On [Android 13 and later](https://developer.android.com/develop/ui/compose/notifications/notification-permission), users can deny the notification permission. The SDK explains the consequences and allows an explicit choice to continue. The system may show the service only in Task Manager. [Android 14](https://developer.android.com/about/versions/14/behavior-changes-all#non-dismissable-notifications) also allows users to dismiss many ongoing notifications. Always show tracking status and a stop control inside your app.
 
@@ -37,7 +37,7 @@ Visibility depends on Android and user settings. On [Android 13 and later](https
 | --- | --- |
 | `CONNECTING`, `RETRYING` | Show connection progress. Keep the existing session. |
 | `TRACKING` | Show the active state and keep the stop action available. |
-| `PAUSED` | Check punch state and authorization. Refresh after a confirmed change. |
+| `PAUSED` | Check attendance and authorization. After a local stop, call `startTracking(activity)` to resume. |
 | `FOREGROUND_REQUIRED` | Return to a visible screen and refresh. |
 | `PERMISSION_REQUIRED`, `LOCATION_DISABLED`, `NOTIFICATIONS_DISABLED` | Offer the relevant permission review or settings action. |
 | `UNCONFIGURED` | Check whether the supplied package supports the selected environment. |

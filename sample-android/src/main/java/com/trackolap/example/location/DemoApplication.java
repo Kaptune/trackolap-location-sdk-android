@@ -23,6 +23,8 @@ abstract class DemoApplication extends Application {
     abstract boolean sandbox();
     abstract void render();
     abstract void primary(Activity activity);
-    abstract void stop();
+    abstract void startTracking(Activity activity);
+    abstract void endTracking();
+    abstract void logout();
     void review(Activity activity) {}
 }

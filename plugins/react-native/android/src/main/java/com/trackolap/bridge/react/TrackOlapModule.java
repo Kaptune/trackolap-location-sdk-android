@@ -10,8 +10,10 @@ public final class TrackOlapModule extends NativeTrackOlapSpec {
     public TrackOlapModule(ReactApplicationContext context) { super(context); }
     @Override public String getName() { return NAME; }
 
-    private void invoke(String method, Promise promise) {
-        LocationBridge.call(getReactApplicationContext().getCurrentActivity(), method, new LocationBridge.Reply() {
+    private void invoke(String method, Promise promise) { invoke(method, null, promise); }
+
+    private void invoke(String method, Number code, Promise promise) {
+        LocationBridge.call(getReactApplicationContext().getCurrentActivity(), method, code, new LocationBridge.Reply() {
             public void success(String result) { promise.resolve(result); }
             public void error(String code) { promise.reject(code, code); }
         });
@@ -20,6 +22,11 @@ public final class TrackOlapModule extends NativeTrackOlapSpec {
     @Override public void mode(Promise promise) { invoke("mode", promise); }
     @Override public void status(Promise promise) { invoke("status", promise); }
     @Override public void requestPermissions(Promise promise) { invoke("requestPermissions", promise); }
+    @Override public void init(Promise promise) { invoke("init", promise); }
+    @Override public void startTracking(Promise promise) { invoke("startTracking", promise); }
+    @Override public void endTracking(Promise promise) { invoke("endTracking", promise); }
+    @Override public void punchState(Promise promise) { invoke("punchState", promise); }
+    @Override public void sendAlert(double code, Promise promise) { invoke("sendAlert", code, promise); }
     @Override public void start(Promise promise) { invoke("start", promise); }
     @Override public void refresh(Promise promise) { invoke("refresh", promise); }
     @Override public void logout(Promise promise) { invoke("logout", promise); }

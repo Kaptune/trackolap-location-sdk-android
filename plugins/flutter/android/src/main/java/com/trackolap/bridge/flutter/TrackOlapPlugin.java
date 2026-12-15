@@ -34,7 +34,8 @@ public final class TrackOlapPlugin implements FlutterPlugin, ActivityAware, Meth
     }
 
     @Override public void onMethodCall(MethodCall call, MethodChannel.Result result) {
-        LocationBridge.call(activity, call.method, new LocationBridge.Reply() {
+        Number code = call.arguments instanceof Number ? (Number) call.arguments : null;
+        LocationBridge.call(activity, call.method, code, new LocationBridge.Reply() {
             public void success(String value) { result.success(value); }
             public void error(String code) {
                 if (code.equals("UNKNOWN_METHOD")) result.notImplemented();

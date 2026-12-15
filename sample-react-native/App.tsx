@@ -2,11 +2,12 @@ import React, { useEffect, useState } from 'react';
 import { AppState, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { TrackOlapLocation as sdk } from 'trackolap-location-react-native';
 
-type Action = 'start' | 'logout' | 'refresh' | 'requestPermissions' | 'simulatePunch';
+type Action = 'init' | 'startTracking' | 'endTracking' | 'logout' | 'refresh' | 'requestPermissions' | 'simulatePunch';
 
 export default function App() {
   const [mode, setMode] = useState('');
   const [status, setStatus] = useState('IDLE');
+  const [attendance, setAttendance] = useState('UNKNOWN');
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
   const preview = mode === 'PREVIEW';
@@ -17,8 +18,8 @@ export default function App() {
     const read = async () => {
       if (AppState.currentState === 'background') return;
       try {
-        const value = await sdk.status();
-        if (visible) setStatus(value);
+        const [value, punch] = await Promise.all([sdk.status(), sdk.punchState()]);
+        if (visible) { setStatus(value); setAttendance(punch); }
       } catch { if (visible) setMessage('Status unavailable'); }
     };
     sdk.mode().then(value => { if (visible) setMode(value); })
@@ -35,7 +36,7 @@ export default function App() {
     try {
       const result = await sdk[action]();
       if (action === 'requestPermissions') setMessage(result);
-      else setStatus(result);
+      else { setStatus(result); setAttendance(await sdk.punchState()); }
     } catch (error) {
       setMessage(error instanceof Error ? error.message : 'Action unavailable');
     } finally { setBusy(false); }
@@ -60,17 +61,21 @@ export default function App() {
       <Text style={styles.title}>Location SDK</Text>
       <Text style={styles.body}>{preview
         ? 'Simulate a shift on this device. No location is collected or sent.'
-        : 'Use an approved test account. Tracking can send real locations while the app is minimized.'}</Text>
+        : 'Use a test account. An enabled heartbeat can start sharing real locations and device alerts, even while minimized.'}</Text>
       <View style={styles.card}>
         <Text style={styles.link}>Session status</Text>
         <Text accessibilityLiveRegion="polite" style={styles.status}>{status}</Text>
+        {active && <Text style={styles.link}>Attendance · {attendance}</Text>}
       </View>
       {!!mode && <>
-        {!active ? button('start', preview ? 'Start simulation' : 'Start sandbox tracking')
-          : preview ? button('simulatePunch', status === 'PAUSED' ? 'Simulate punch-in' : 'Simulate punch-out')
-          : button('refresh', 'Refresh session')}
+        {!active ? button('init', 'Initialize SDK') : <>
+          {preview && button('simulatePunch', attendance === 'IN' ? 'Simulate punch-out' : 'Simulate punch-in')}
+          {button('startTracking', 'Start tracking', preview)}
+          {button('endTracking', 'End tracking', true)}
+          {button('refresh', 'Refresh heartbeat', true)}
+        </>}
         {!preview && button('requestPermissions', 'Review permissions', true)}
-        {active && button('logout', preview ? 'End simulation' : 'Stop and sign out', true)}
+        {active && button('logout', 'Sign out', true)}
       </>}
       <Text accessibilityLiveRegion="polite" style={styles.body}>{message}</Text>
     </ScrollView>
