@@ -4,9 +4,20 @@
 
 The Android SDK creates an installation identity. Your backend authenticates the user and requests authorization from TrackOlap. A copy of the SDK alone cannot authorize a device.
 
-## 1. Install the SDK privately
+## 1. Install the sandbox SDK
 
-Request the Maven package for `com.trackolap.android:location-sdk:1.0.1` from TrackOlap. Keep the package directory intact so Gradle can resolve its dependency metadata. The sample [settings](../sample-android/settings.gradle) restrict this module to the supplied local repository. See [build.gradle](../sample-android/build.gradle) for the app dependency.
+Download the [Maven ZIP](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.1/location-sdk-1.0.1-maven.zip) and [SHA256SUMS](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.1/SHA256SUMS) from [GitHub Releases](https://github.com/Kaptune/trackolap-location-sdk-android/releases/tag/v1.0.1). This build connects only to the TrackOlap sandbox. Selecting production returns `UNCONFIGURED`. Sandbox sessions can send real device locations, so use a test account with consent.
+
+From the download directory, verify the ZIP and unpack it into a new directory.
+
+```sh
+grep -F '  location-sdk-1.0.1-maven.zip' SHA256SUMS | shasum -a 256 -c - &&
+  unzip location-sdk-1.0.1-maven.zip -d trackolap-1.0.1
+```
+
+Use the absolute path of `trackolap-1.0.1` for `-PtrackolapMavenDir`. It should contain `com/trackolap/android/location-sdk/1.0.1/`. The [standalone AAR](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.1/location-sdk-1.0.1.aar) is for builds that manage dependencies separately. The Maven ZIP includes the same AAR, POM and Gradle module metadata. Use one installation method per build.
+
+The Maven coordinate is `com.trackolap.android:location-sdk:1.0.1`. Keep the package directory intact so Gradle can resolve its dependency metadata. The sample [settings](../sample-android/settings.gradle) restrict this module to the supplied local repository. See [build.gradle](../sample-android/build.gradle) for the app dependency.
 
 For an existing app, include the same exclusive repository configuration and add the dependency to your application module.
 

@@ -2,7 +2,7 @@
 
 [React Native](react-native.md) · [Angular + Capacitor](angular-capacitor.md) · [Flutter](flutter.md)
 
-Each sample calls the same [Android library](../plugins/android). The bridge selects one engine at build time. The preview has no dependency on the private SDK. Sandbox requires the private SDK Maven package. There is no JavaScript or Dart option to switch environments or override the server.
+Each sample calls the same [Android library](../plugins/android). The bridge selects one engine at build time. The preview runs without the SDK. Sandbox builds use the [Maven ZIP from GitHub Releases](integration.md#1-install-the-sandbox-sdk). There is no JavaScript or Dart option to switch environments or override the server.
 
 ## API
 
@@ -22,10 +22,10 @@ The samples poll the local state while visible. This reads a status string in me
 
 Handle rejected calls using the error code. `SIGN_IN_REQUIRED` means no native user is connected. For `FOREGROUND_REQUIRED`, return to a visible activity. For `BUSY`, wait for the current action. Refresh only an existing session. Never start again while one is open.
 
-## Connect a private sandbox build
+## Connect a sandbox build
 
 1. Arrange [backend enrollment](integration.md) for the sandbox application ID and signing certificate. The preview app ID ends with `.preview`.
-2. Follow the framework guide to supply the private Maven directory. With the package alone you can review permissions. Tracking requires an approved sign-in.
+2. Follow the framework guide to supply the extracted Maven directory. With the package alone you can review permissions. Tracking requires an approved sign-in.
 3. Implement [SessionProvider](integration.md#2-connect-the-signed-in-user) in native Android code in your private app. Once the user signs in, call this on Android's main thread in the sandbox build only.
 
    ```java

@@ -13,13 +13,13 @@ gradle -p android :app:installDebug
 
 The sync script builds Angular and copies the bundle into the Android app. Repeat it after changing web code. The plugin is registered in [MainActivity](../sample-angular-capacitor/android/app/src/main/java/com/trackolap/example/capacitor/MainActivity.java). A browser tab can display the page but has no native Android bridge.
 
-For a sandbox build, replace the final command with
+For a sandbox build, [download and extract the Maven ZIP](integration.md#1-install-the-sandbox-sdk), then replace the final command with
 
 ```sh
 gradle -p android -PtrackolapMavenDir="/absolute/path/to/maven" :app:installDebug
 ```
 
-The sandbox ID is `com.trackolap.example.capacitor`. [Connect native sign-in](frameworks.md#connect-a-private-sandbox-build) before starting real tracking.
+The sandbox ID is `com.trackolap.example.capacitor`. [Connect native sign-in](frameworks.md#connect-a-sandbox-build) before starting real tracking.
 
 ## Use the plugin in your app
 

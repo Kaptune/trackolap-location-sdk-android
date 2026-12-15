@@ -3,7 +3,7 @@ def path = providers.gradleProperty("trackolapMavenDir").orNull
 if (path != null) {
     def repo = new File(path)
     if (!repo.isAbsolute() || !repo.isDirectory()) {
-        throw new GradleException('trackolapMavenDir must point to your private local Maven directory.')
+        throw new GradleException('trackolapMavenDir must point to the extracted SDK Maven directory.')
     }
     allprojects {
         repositories {
