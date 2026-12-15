@@ -6,7 +6,7 @@ The Android SDK creates an installation identity. Your backend authenticates the
 
 ## 1. Install the SDK privately
 
-Request the Maven package for `com.trackolap.android:location-sdk:1.0.1` from TrackOlap. Keep the package directory intact so Gradle can resolve its dependency metadata. The sample [settings](../sample/settings.gradle) restrict this module to the supplied local repository. See [build.gradle](../sample/build.gradle) for the app dependency.
+Request the Maven package for `com.trackolap.android:location-sdk:1.0.1` from TrackOlap. Keep the package directory intact so Gradle can resolve its dependency metadata. The sample [settings](../sample-android/settings.gradle) restrict this module to the supplied local repository. See [build.gradle](../sample-android/build.gradle) for the app dependency.
 
 For an existing app, include the same exclusive repository configuration and add the dependency to your application module.
 
@@ -20,7 +20,7 @@ Arrange sandbox approval for your actual application ID, signing certificate and
 
 ## 2. Connect the signed-in user
 
-Implement [PartnerSession.forSignedInUser()](../sample/src/sandbox/java/com/trackolap/example/location/PartnerSession.java) in your private copy. Return `null` while signed out. After sign-in, return a `PartnerSession` with the approved Google Cloud project number for Play Integrity and a provider scoped to that user. Use zero only for a TrackOlap-approved enterprise enrollment.
+Implement [PartnerSession.forSignedInUser()](../sample-android/src/sandbox/java/com/trackolap/example/location/PartnerSession.java) in your private copy. Return `null` while signed out. After sign-in, return a `PartnerSession` with the approved Google Cloud project number for Play Integrity and a provider scoped to that user. Use zero only for a TrackOlap-approved enterprise enrollment.
 
 The following adapter assumes your app supplies an authenticated backend client called `client`. Its methods represent your own API. Both provider callbacks run on an SDK worker thread.
 
@@ -64,7 +64,7 @@ TrackOlapLocation.start(activity, TrackOlapLocation.Environment.SANDBOX,
         playProjectNumber, provider, listener);
 ```
 
-The default flow uses SDK-managed permissions. [LocationDemo](../sample/src/sandbox/java/com/trackolap/example/location/LocationDemo.java) shows how to customize the notification and receive status updates. Wait for `TRACKING` before displaying an active state. A successful sign-in alone does not establish tracking.
+The default flow uses SDK-managed permissions. [LocationDemo](../sample-android/src/sandbox/java/com/trackolap/example/location/LocationDemo.java) shows how to customize the notification and receive status updates. Wait for `TRACKING` before displaying an active state. A successful sign-in alone does not establish tracking.
 
 The SDK rechecks on activity resume. Call `TrackOlapLocation.refresh(activity)` after your backend confirms a punch change or after your own permission flow. A refresh asks for current authorization. It does not record a punch.
 

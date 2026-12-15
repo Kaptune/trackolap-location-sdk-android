@@ -55,6 +55,6 @@ project(':locationBridge').projectDir = file('../../plugins/android')
 apply from: '../../plugins/android/repository.gradle'
 ```
 
-Add `implementation project(':locationBridge')` to the app's dependencies for native sign-in. If your app centralizes repositories in settings, move the exclusive module repository into your settings as shown in [the native sample](../sample/settings.gradle). Keep the environment selection aligned across all modules.
+Add `implementation project(':locationBridge')` to the app's dependencies for native sign-in. If your app centralizes repositories in settings, move the exclusive module repository into your settings as shown in [the native sample](../sample-android/settings.gradle). Keep the environment selection aligned across all modules.
 
 To run the shared lifecycle test, use `gradle -p android :locationBridge:testDebugUnitTest` from a configured sample directory. Pass the sandbox property to run the disconnected sandbox test instead.

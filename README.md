@@ -6,7 +6,7 @@ Choose an Android sample. Each project builds independently from this checkout a
 
 | Framework | Get started | Source |
 | --- | --- | --- |
-| Native Android (Java) | [Run the native preview](#run-the-native-preview) | [App](sample) |
+| Native Android (Java) | [Run the native preview](#run-the-native-preview) | [App](sample-android) |
 | React Native (TypeScript) | [Build the React Native sample](docs/react-native.md) | [App](sample-react-native) · [TurboModule](plugins/react-native) |
 | Angular + Capacitor (TypeScript) | [Build the Angular sample](docs/angular-capacitor.md) | [App](sample-angular-capacitor) · [Capacitor plugin](plugins/capacitor) |
 | Flutter (Dart) | [Build the Flutter sample](docs/flutter.md) | [App](sample-flutter) · [Flutter plugin](plugins/flutter) |
@@ -25,28 +25,28 @@ Use JDK 17 or 21, Gradle 8.11.1 and Android SDK Platform 36. Set `ANDROID_HOME` 
 
 ```sh
 git clone https://github.com/Kaptune/trackolap-location-sdk-android.git
-cd trackolap-location-sdk-android/sample
+cd trackolap-location-sdk-android/sample-android
 gradle assembleDebug testDebugUnitTest lintDebug
 gradle installDebug
 ```
 
-The first build needs internet access to download dependencies. The installed preview runs offline. If you prefer Android Studio, run `gradle wrapper --gradle-version 8.11.1` locally, then open the `sample` directory.
+The first build needs internet access to download dependencies. The installed preview runs offline. If you prefer Android Studio, run `gradle wrapper --gradle-version 8.11.1` locally, then open the `sample-android` directory.
 
 Open **TrackOlap Location** and tap **Start simulation**. Simulate a punch-out, punch back in, then end the simulation. The preview keeps state in memory and makes no SDK calls.
 
 ## Connect the native Android sandbox
 
 1. Ask your TrackOlap contact for the Android SDK Maven package and sandbox onboarding. Keep the extracted repository outside this checkout.
-2. From `sample`, point Gradle at the directory containing the top-level `com/` folder. Use an absolute path.
+2. From `sample-android`, point Gradle at the directory containing the top-level `com/` folder. Use an absolute path.
 
    ```sh
    gradle -PtrackolapMavenDir="/absolute/path/to/maven" assembleDebug lintDebug
    gradle -PtrackolapMavenDir="/absolute/path/to/maven" installDebug
    ```
 
-3. Open the app labeled **SANDBOX**. **Review permissions** works before sign-in. **Start sandbox tracking** stays disconnected until you implement [PartnerSession](sample/src/sandbox/java/com/trackolap/example/location/PartnerSession.java) in your private app and complete enrollment.
+3. Open the app labeled **SANDBOX**. **Review permissions** works before sign-in. **Start sandbox tracking** stays disconnected until you implement [PartnerSession](sample-android/src/sandbox/java/com/trackolap/example/location/PartnerSession.java) in your private app and complete enrollment.
 
-The Gradle property selects the [sandbox code](sample/src/sandbox/java/com/trackolap/example/location/LocationDemo.java) instead of the [simulation](sample/src/preview/java/com/trackolap/example/location/LocationDemo.java). Omit the property to return to the preview. Each mode installs under a different application ID.
+The Gradle property selects the [sandbox code](sample-android/src/sandbox/java/com/trackolap/example/location/LocationDemo.java) instead of the [simulation](sample-android/src/preview/java/com/trackolap/example/location/LocationDemo.java). Omit the property to return to the preview. Each mode installs under a different application ID.
 
 ## Integration guides
 
