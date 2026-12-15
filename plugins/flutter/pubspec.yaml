@@ -1,0 +1,16 @@
+name: trackolap_location
+description: Android bridge for the TrackOlap Location SDK.
+version: 1.0.1
+publish_to: none
+environment:
+  sdk: '>=3.5.0 <4.0.0'
+  flutter: '>=3.24.0'
+dependencies:
+  flutter:
+    sdk: flutter
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: com.trackolap.bridge.flutter
+        pluginClass: TrackOlapPlugin

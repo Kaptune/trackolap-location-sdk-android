@@ -1,0 +1,5 @@
+{
+  "appId": "com.trackolap.example.capacitor",
+  "appName": "TrackOlap Location",
+  "webDir": "dist/sample/browser"
+}

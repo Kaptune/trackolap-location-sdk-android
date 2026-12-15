@@ -1,0 +1,12 @@
+buildscript {
+    repositories { google(); mavenCentral() }
+    dependencies { classpath 'com.android.tools.build:gradle:8.9.1' }
+}
+project(':locationBridge').layout.buildDirectory.set(layout.buildDirectory.dir('locationBridge'))
+apply from: '../../plugins/android/repository.gradle'
+allprojects { repositories { google(); mavenCentral() } }
+ext {
+    compileSdkVersion = 36
+    minSdkVersion = 24
+    targetSdkVersion = 36
+}

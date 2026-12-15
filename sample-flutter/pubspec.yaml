@@ -1,0 +1,16 @@
+name: trackolap_sample
+description: Android sample for the TrackOlap Flutter plugin.
+publish_to: none
+version: 1.0.1+2
+environment:
+  sdk: '>=3.5.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  trackolap_location:
+    path: ../plugins/flutter
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+flutter:
+  uses-material-design: true

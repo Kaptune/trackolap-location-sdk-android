@@ -25,3 +25,25 @@ captures/
 **/google-services.json
 **/*-pins.json
 **/*enrollment*.json
+
+# Framework build products and per-machine files
+node_modules/
+.angular/
+dist/
+.cxx/
+.kotlin/
+.dart_tool/
+.pub/
+.flutter-plugins*
+**/generated/
+**/GeneratedPluginRegistrant.java
+**/src/main/assets/
+**/capacitor-cordova-android-plugins/
+**/capacitor.settings.gradle
+**/capacitor.build.gradle
+**/src/main/res/xml/config.xml
+**/gradlew
+**/gradlew.bat
+**/gradle/wrapper/
+**/.metadata
+**/.npmrc

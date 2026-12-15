@@ -1,0 +1,34 @@
+apply plugin: 'com.android.application'
+apply plugin: 'org.jetbrains.kotlin.android'
+apply plugin: 'com.facebook.react'
+
+react {
+    autolinkLibrariesWithApp()
+    // Bundle JavaScript for offline use even in the sample debug APK.
+    debuggableVariants = []
+}
+
+android {
+    namespace 'com.trackolap.example.react'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.trackolap.example.react'
+        if (!providers.gradleProperty('trackolapMavenDir').isPresent()) applicationIdSuffix '.preview'
+        minSdk 24
+        targetSdk 36
+        versionCode 2
+        versionName '1.0.1'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+android.ndkVersion = rootProject.ext.ndkVersion
+
+dependencies {
+    implementation 'com.facebook.react:react-android'
+    implementation 'com.facebook.react:hermes-android'
+    implementation project(':locationBridge')
+}

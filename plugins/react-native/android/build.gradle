@@ -1,0 +1,16 @@
+apply plugin: 'com.android.library'
+apply plugin: 'com.facebook.react'
+
+android {
+    namespace 'com.trackolap.bridge.react'
+    compileSdk 36
+    defaultConfig { minSdk 24 }
+}
+react {
+    libraryName = 'TrackOlapLocationSpec'
+    codegenJavaPackageName = 'com.trackolap.bridge.react'
+}
+dependencies {
+    implementation 'com.facebook.react:react-android'
+    implementation project(':locationBridge')
+}

@@ -1,0 +1,22 @@
+plugins {
+    id 'com.android.library'
+}
+
+def sandbox = providers.gradleProperty('trackolapMavenDir').isPresent()
+android {
+    namespace 'com.trackolap.bridge'
+    compileSdk 36
+    defaultConfig { minSdk 24 }
+    def mode = sandbox ? 'sandbox' : 'preview'
+    sourceSets.main.java.srcDir("src/$mode/java")
+    sourceSets.test.java.srcDir("src/${mode}Test/java")
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+}
+
+dependencies {
+    if (sandbox) api 'com.trackolap.android:location-sdk:1.0.1'
+    testImplementation 'junit:junit:4.13.2'
+}

@@ -1,0 +1,5 @@
+rootProject.name = 'TrackOlapCapacitor'
+include ':app', ':locationBridge'
+project(':locationBridge').projectDir = file('../../plugins/android')
+include ':capacitor-android'
+project(':capacitor-android').projectDir = file('../node_modules/@capacitor/android/capacitor')

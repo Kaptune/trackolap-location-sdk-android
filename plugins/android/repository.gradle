@@ -1,0 +1,16 @@
+// Apply from the Android root build.gradle before evaluating subprojects.
+def path = providers.gradleProperty("trackolapMavenDir").orNull
+if (path != null) {
+    def repo = new File(path)
+    if (!repo.isAbsolute() || !repo.isDirectory()) {
+        throw new GradleException('trackolapMavenDir must point to your private local Maven directory.')
+    }
+    allprojects {
+        repositories {
+            exclusiveContent {
+                forRepository { maven { url = repo.toURI() } }
+                filter { includeModule('com.trackolap.android', 'location-sdk') }
+            }
+        }
+    }
+}

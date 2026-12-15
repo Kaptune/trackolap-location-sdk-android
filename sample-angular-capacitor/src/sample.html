@@ -1,0 +1,29 @@
+<main>
+  <header>TrackOlap <span>Angular + Capacitor</span></header>
+  <small>{{ mode() || 'ANDROID' }}</small>
+  <h1>Location SDK</h1>
+  @if (mode() === 'PREVIEW') {
+    <p>Simulate a shift on this device. No location is collected or sent.</p>
+  } @else if (mode() === 'SANDBOX') {
+    <p>Use an approved test account. Tracking can send real locations while the app is minimized.</p>
+  }
+  <section aria-live="polite">Session status<strong>{{ status() }}</strong></section>
+  @if (mode()) {
+    <fieldset [disabled]="busy()">
+      @if (!active()) {
+        <button (click)="run('start')">{{ mode() === 'PREVIEW' ? 'Start simulation' : 'Start sandbox tracking' }}</button>
+      } @else if (mode() === 'PREVIEW') {
+        <button (click)="run('simulatePunch')">{{ status() === 'PAUSED' ? 'Simulate punch-in' : 'Simulate punch-out' }}</button>
+      } @else {
+        <button (click)="run('refresh')">Refresh session</button>
+      }
+      @if (mode() === 'SANDBOX') {
+        <button class="text" (click)="run('requestPermissions')">Review permissions</button>
+      }
+      @if (active()) {
+        <button class="text end" (click)="run('logout')">{{ mode() === 'PREVIEW' ? 'End simulation' : 'Stop and sign out' }}</button>
+      }
+    </fieldset>
+  }
+  <p role="status">{{ note() }}</p>
+</main>

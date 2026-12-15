@@ -6,13 +6,13 @@ The Android SDK creates an installation identity. Your backend authenticates the
 
 ## 1. Install the SDK privately
 
-Request the Maven package for `com.trackolap.android:location-sdk:0.1.0-alpha01` from TrackOlap. Keep the package directory intact so Gradle can resolve its dependency metadata. The sample [settings](../sample/settings.gradle) restrict this module to the supplied local repository. See [build.gradle](../sample/build.gradle) for the app dependency.
+Request the Maven package for `com.trackolap.android:location-sdk:1.0.1` from TrackOlap. Keep the package directory intact so Gradle can resolve its dependency metadata. The sample [settings](../sample/settings.gradle) restrict this module to the supplied local repository. See [build.gradle](../sample/build.gradle) for the app dependency.
 
 For an existing app, include the same exclusive repository configuration and add the dependency to your application module.
 
 ```groovy
 dependencies {
-    implementation 'com.trackolap.android:location-sdk:0.1.0-alpha01'
+    implementation 'com.trackolap.android:location-sdk:1.0.1'
 }
 ```
 
