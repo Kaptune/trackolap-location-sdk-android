@@ -17,12 +17,12 @@ import com.trackolap.bridge.PartnerSession;
 PartnerSession.connect(provider);
 ```
 
-4. Call `init()` from a visible screen. Reconnect the provider after process recreation. Keep credentials out of JavaScript and Dart.
+4. Call `requestPermissions()` and wait for `READY`, then call `init()` from a visible screen. Reconnect the provider after process recreation. Keep credentials out of JavaScript and Dart.
 5. Await `logout()` before switching accounts. If sign-out happens before initialization, ensure your backend revokes the session.
 
 ## API
 
-TypeScript methods return `Promise<string>`. Dart methods return `Future<String>`. These methods report local status. Check `punchState()` for confirmation. See the [sandbox limitation](integration.md).
+TypeScript methods return `Promise<string>`. Dart methods return `Future<String>`. These methods report local status. Check `punchState()` for confirmation. Keep the app visible while Start and Stop acquire a fresh GPS fix. See [permissions and status](permissions.md).
 
 | Method | Purpose |
 | --- | --- |

@@ -2,8 +2,6 @@
 
 [Integration flow](../README.md#integration-flow) · [Samples](../README.md#try-a-sample) · [Backend setup](onboarding.md) · [Permissions and status](permissions.md) · [Framework plugins](frameworks.md)
 
-> **Sandbox limitation in 1.0.8** — In our latest test, Start returned `IN_OUT_UNCONFIRMED` and the employee stayed OUT. Stop confirmed the existing OUT state. We could not verify an active shift or delivery of locations and alerts. Show the state confirmed by the SDK.
-
 ## Sandbox registration
 
 1. Sign in to the [Partner SDK portal](https://local.trackwick.com/manager/admin/organization/partner-sdk/list) and create an application.
@@ -14,17 +12,17 @@ To read the values, call `TrackOlapLocation.installation(applicationContext, Tra
 
 ## 1. Install the sandbox SDK
 
-Download the [Maven ZIP](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.8/location-sdk-1.0.8-maven.zip) and [SHA256SUMS](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.8/SHA256SUMS). From the download folder, verify and extract the package.
+Download the [Maven ZIP](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.9/location-sdk-1.0.9-maven.zip) and [SHA256SUMS](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.9/SHA256SUMS). From the download folder, verify and extract the package.
 
 ```sh
-grep -F '  location-sdk-1.0.8-maven.zip' SHA256SUMS | shasum -a 256 -c - &&
-  unzip location-sdk-1.0.8-maven.zip -d trackolap-1.0.8
+grep -F '  location-sdk-1.0.9-maven.zip' SHA256SUMS | shasum -a 256 -c - &&
+  unzip location-sdk-1.0.9-maven.zip -d trackolap-1.0.9
 ```
 
 Use the absolute path to the extracted folder containing `com/`. To run the [native sample](../sample-android), run this from `sample-android`.
 
 ```sh
-gradle -PtrackolapMavenDir="/absolute/path/to/trackolap-1.0.8" installDebug
+gradle -PtrackolapMavenDir="/absolute/path/to/trackolap-1.0.9" installDebug
 ```
 
 For your own app, add the repository inside `dependencyResolutionManagement.repositories` in [settings.gradle](../sample-android/settings.gradle) and the dependency in your app module.
@@ -38,7 +36,7 @@ exclusiveContent {
 
 // app/build.gradle
 dependencies {
-    implementation 'com.trackolap.android:location-sdk:1.0.8'
+    implementation 'com.trackolap.android:location-sdk:1.0.9'
 }
 ```
 
@@ -70,7 +68,7 @@ Return `null` for denied access. Throw `IOException` for temporary connection is
 
 ## 3. Initialize and control tracking
 
-After sign-in and [disclosure](permissions.md), call `init` on the main thread from a visible activity. Use an app-scoped listener.
+After sign-in and [permission review](permissions.md), call `init` on the main thread from a visible activity. Use an app-scoped listener.
 
 ```java
 TrackOlapLocation.Listener listener = new TrackOlapLocation.Listener() {
@@ -89,11 +87,13 @@ TrackOlapLocation.init(activity, TrackOlapLocation.Environment.SANDBOX,
 
 | Call on `TrackOlapLocation` | When to use it |
 | --- | --- |
-| `startTracking(activity)` | Request IN after permission review. Returns the previous state. Watch `onPunchStateChanged` and `onStatus`. |
-| `stopTracking()` or `endTracking()` | Stop locally immediately and request OUT. Authorized uploads can continue. |
+| `startTracking(activity)` | Get a fresh GPS fix and request IN. Returns the previous state. Watch `onPunchStateChanged` and `onStatus`. |
+| `stopTracking()` or `endTracking()` | Stop local tracking immediately, then get a fresh GPS fix and request OUT. Authorized uploads can continue. |
 | `punchState()` | Read the latest verified IN/OUT state. |
 | `refresh(activity)` | Check the server state without requesting IN or OUT. |
 | `logout(context)` | Sign out and clear local data. |
+
+For employees, keep the app visible during both actions. Each can wait up to 30 seconds for a new GPS fix accurate to 40 metres or better. No separate location call is needed. If GPS fails, the employee’s server state can remain unchanged.
 
 ### Wait for a result
 
@@ -103,14 +103,14 @@ On native Android, add a timeout in milliseconds to `init`, `startTracking` or `
 // Inside a Start button handler, after initialization and permission review
 executor.execute(() -> {
     TrackOlapLocation.ControlResult result =
-            TrackOlapLocation.startTracking(activity, 20_000L);
+            TrackOlapLocation.startTracking(activity, 60_000L);
     activity.runOnUiThread(() -> showResult(result.code, result.state));
 });
 ```
 
-Use `init(activity, environment, provider, listener, 20_000L)` and `stopTracking(20_000L)` the same way. `isSuccess()` checks for `OK`. For employees, initialization can succeed while OUT. Start requires a verified IN and permission to track. Watch `onStatus` for GPS readiness.
+Use `init(activity, environment, provider, listener, 60_000L)` and `stopTracking(60_000L)` the same way. `isSuccess()` checks for `OK`. For employees, initialization can succeed while OUT. Start requires a verified IN and permission to track. Watch `onStatus` for GPS readiness.
 
-On `PERMISSION_REQUIRED` or `LOCATION_DISABLED`, resolve the issue before starting. On `NETWORK_ERROR`, `BACKEND_ERROR`, `TIMEOUT` or `IN_OUT_UNCONFIRMED`, check the next verified state before retrying. A timeout can occur after the server received the request.
+For missing permissions or `GPS_FIX_UNAVAILABLE`, follow the [status guide](permissions.md#session-status). If the server declines an action, native apps can read `result.reasonCode` or implement `onTrackingDenied(requested, reasonCode)`. On `NETWORK_ERROR`, `BACKEND_ERROR`, `TIMEOUT` or `IN_OUT_UNCONFIRMED`, check the next verified state before retrying. A timeout can occur after the server received the request.
 
 ### Location sampling
 
@@ -126,7 +126,7 @@ Saved locations and alerts can sync after a stop, while OUT or on a later shift,
 
 ## 4. Stop and change accounts
 
-Confirm OUT before signing out. Stop requests OUT even if location permission was revoked. **Logout clears unsent data and saved consent.** Call `logout(context)` before switching users. Wait for `STOPPED`. If you receive `REVOCATION_PENDING`, retry revocation on your backend.
+Confirm OUT before signing out. If precise location was revoked, restore it and retry Stop. **Logout clears unsent data and saved consent.** Call `logout(context)` before switching users. Wait for `STOPPED`. If you receive `REVOCATION_PENDING`, retry revocation on your backend.
 
 After a process restart, call `init` again once sign-in is restored. To sign out before initialization, use `logout(context, TrackOlapLocation.Environment.SANDBOX, provider, listener)` with the previous user’s provider, or revoke the session on your backend and call `logout(context)`.
 

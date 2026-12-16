@@ -1,5 +1,5 @@
 group = 'com.trackolap.bridge.flutter'
-version = '1.0.8'
+version = '1.0.9'
 apply plugin: 'com.android.library'
 
 android {
