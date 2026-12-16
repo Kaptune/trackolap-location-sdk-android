@@ -13,17 +13,17 @@ gradle -p android :app:installDebug
 
 The app embeds the JavaScript bundle in the debug APK. Rebuild after editing it. You can run the installed sample without a Metro server.
 
-For a sandbox build, [download and extract the Maven ZIP](integration.md#1-install-the-sandbox-sdk), then replace the final command with
+For sandbox testing, [extract the Maven ZIP](integration.md#1-install-the-sandbox-sdk) and use this install command instead.
 
 ```sh
-gradle -p android -PtrackolapMavenDir="/absolute/path/to/maven" :app:installDebug
+gradle -p android -PtrackolapMavenDir="/absolute/path/to/trackolap-1.0.7" :app:installDebug
 ```
 
 The sandbox ID is `com.trackolap.example.react`. [Connect native sign-in](frameworks.md#connect-a-sandbox-build) before starting real tracking.
 
 ## Use the plugin in your app
 
-The sample uses React Native's New Architecture. Include the shared Android module and link the local package as in [package.json](../sample-react-native/package.json). Allow Metro to watch the plugin directory as in [metro.config.js](../sample-react-native/metro.config.js). React Native autolinking registers the package and Codegen builds the native interface from the [TypeScript spec](../plugins/react-native/src/NativeTrackOlap.ts). Rebuild the Android application when native code changes.
+The sample uses React Native's New Architecture. Include the [shared Android module](frameworks.md#reuse-the-source) and link the local package as in [package.json](../sample-react-native/package.json). Allow Metro to watch the plugin directory as in [metro.config.js](../sample-react-native/metro.config.js). React Native autolinking registers the package and Codegen builds the native interface from the [TypeScript spec](../plugins/react-native/src/NativeTrackOlap.ts). Rebuild the Android application when native code changes.
 
 ```ts
 import { TrackOlapLocation } from 'trackolap-location-react-native';
@@ -41,6 +41,6 @@ const stop = () => TrackOlapLocation.endTracking();
 const signOut = () => TrackOlapLocation.logout();
 ```
 
-Read `TrackOlapLocation.punchState()` for attendance and `TrackOlapLocation.status()` for tracking. An enabled heartbeat can start tracking after initialization. Ending tracking leaves attendance unchanged. See the [plugin lifecycle](frameworks.md#api).
+Use [the plugin API](frameworks.md#api) to check attendance, review permissions and read tracking status.
 
 See [App.tsx](../sample-react-native/App.tsx) for the initialization, tracking controls and logout.

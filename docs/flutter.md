@@ -12,17 +12,17 @@ flutter test
 gradle -p android :app:installDebug
 ```
 
-For a sandbox build, [download and extract the Maven ZIP](integration.md#1-install-the-sandbox-sdk), then replace the final command with
+For sandbox testing, [extract the Maven ZIP](integration.md#1-install-the-sandbox-sdk) and use this install command instead.
 
 ```sh
-gradle -p android -PtrackolapMavenDir="/absolute/path/to/maven" :app:installDebug
+gradle -p android -PtrackolapMavenDir="/absolute/path/to/trackolap-1.0.7" :app:installDebug
 ```
 
 The sandbox ID is `com.trackolap.example.flutter`. [Connect native sign-in](frameworks.md#connect-a-sandbox-build) before starting real tracking.
 
 ## Use the plugin in your app
 
-Include the shared Android module. Add the plugin as a local path dependency under `dependencies` in `pubspec.yaml`, adjusting the path for your checkout.
+Include the [shared Android module](frameworks.md#reuse-the-source). Add the plugin as a local path dependency under `dependencies` in `pubspec.yaml`, adjusting the path for your checkout.
 
 ```yaml
   trackolap_location:
@@ -50,6 +50,6 @@ Future<String> stop() => TrackOlapLocation.endTracking();
 Future<String> signOut() => TrackOlapLocation.logout();
 ```
 
-Read `TrackOlapLocation.punchState()` for attendance and `TrackOlapLocation.status()` for tracking. An enabled heartbeat can start tracking after initialization. Ending tracking leaves attendance unchanged. See the [plugin lifecycle](frameworks.md#api).
+Use [the plugin API](frameworks.md#api) to check attendance, review permissions and read tracking status.
 
 See [the widget](../sample-flutter/lib/main.dart) for permission review and session controls. The [widget test](../sample-flutter/test/session_test.dart) uses a mock channel and no real locations.
