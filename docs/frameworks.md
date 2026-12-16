@@ -22,7 +22,7 @@ PartnerSession.connect(provider);
 
 ## API
 
-TypeScript methods return `Promise<string>`. Dart methods return `Future<String>`. These methods report local status. Check `punchState()` for confirmation. Keep the app visible while Start and Stop acquire a fresh GPS fix. See [permissions and status](permissions.md).
+TypeScript methods return `Promise<string>`. Dart methods return `Future<String>`. These methods report local status. Check `punchState()` for confirmation. Keep the app visible while Start and Stop acquire a fresh location fix. See [permissions and status](permissions.md).
 
 | Method | Purpose |
 | --- | --- |

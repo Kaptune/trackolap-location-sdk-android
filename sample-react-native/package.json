@@ -1,6 +1,6 @@
 {
   "name": "sample-react-native",
-  "version": "1.0.10",
+  "version": "1.0.11",
   "private": true,
   "scripts": {
     "start": "react-native start",

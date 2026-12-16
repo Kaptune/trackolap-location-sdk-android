@@ -12,17 +12,17 @@ To read the values, call `TrackOlapLocation.installation(applicationContext, Tra
 
 ## 1. Install the sandbox SDK
 
-Download the [Maven ZIP](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.10/location-sdk-1.0.10-maven.zip) and [SHA256SUMS](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.10/SHA256SUMS). From the download folder, verify and extract the package.
+Download the [Maven ZIP](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.11/location-sdk-1.0.11-maven.zip) and [SHA256SUMS](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.11/SHA256SUMS). From the download folder, verify and extract the package.
 
 ```sh
-grep -F '  location-sdk-1.0.10-maven.zip' SHA256SUMS | shasum -a 256 -c - &&
-  unzip location-sdk-1.0.10-maven.zip -d trackolap-1.0.10
+grep -F '  location-sdk-1.0.11-maven.zip' SHA256SUMS | shasum -a 256 -c - &&
+  unzip location-sdk-1.0.11-maven.zip -d trackolap-1.0.11
 ```
 
 Use the absolute path to the extracted folder containing `com/`. To run the [native sample](../sample-android), run this from `sample-android`.
 
 ```sh
-gradle -PtrackolapMavenDir="/absolute/path/to/trackolap-1.0.10" installDebug
+gradle -PtrackolapMavenDir="/absolute/path/to/trackolap-1.0.11" installDebug
 ```
 
 For your own app, add the repository inside `dependencyResolutionManagement.repositories` in [settings.gradle](../sample-android/settings.gradle) and the dependency in your app module.
@@ -36,7 +36,7 @@ exclusiveContent {
 
 // app/build.gradle
 dependencies {
-    implementation 'com.trackolap.android:location-sdk:1.0.10'
+    implementation 'com.trackolap.android:location-sdk:1.0.11'
 }
 ```
 
@@ -87,13 +87,15 @@ TrackOlapLocation.init(activity, TrackOlapLocation.Environment.SANDBOX,
 
 | Call on `TrackOlapLocation` | When to use it |
 | --- | --- |
-| `startTracking(activity)` | Get a fresh GPS fix and request IN. Returns the previous state. Watch `onPunchStateChanged` and `onStatus`. |
-| `stopTracking()` or `endTracking()` | Stop local tracking immediately and request OUT. Keep the screen open for a fresh GPS fix. Authorized uploads can continue. |
+| `startTracking(activity)` | Get a fresh location fix and request IN. Returns the previous state. Watch `onPunchStateChanged` and `onStatus`. |
+| `stopTracking()` or `endTracking()` | Stop local tracking immediately and request OUT. Keep the screen open for a fresh location fix. Authorized uploads can continue. |
 | `punchState()` | Read the latest verified IN/OUT state. |
 | `refresh(activity)` | Check the server state without requesting IN or OUT. |
 | `logout(context)` | Sign out and clear local data. |
 
-For employees, keep the app visible during both actions. Each can wait up to 30 seconds for a new GPS fix accurate to 40 metres or better. No separate location call is needed. If GPS fails, the employee’s server state can remain unchanged.
+For employees, keep the app visible during both actions. Start waits up to 60 seconds for a fresh location and Stop waits up to 30 seconds. The default accuracy requirement is 40 metres or better. The SDK uses GPS and may also use high-accuracy fused location when enabled for your account. No separate location call is needed.
+
+On Android, the optional listener method `onGpsProgress(target, elapsedMillis, limitMillis, bestAccuracyMeters, requiredAccuracyMeters)` lets you show progress. A best accuracy of zero means no reading is available yet.
 
 ### Wait for a result
 
@@ -103,12 +105,12 @@ On native Android, add a timeout in milliseconds to `init`, `startTracking` or `
 // Inside a Start button handler, after initialization and permission review
 executor.execute(() -> {
     TrackOlapLocation.ControlResult result =
-            TrackOlapLocation.startTracking(activity, 60_000L);
+            TrackOlapLocation.startTracking(activity, TrackOlapLocation.START_TIMEOUT_MS);
     activity.runOnUiThread(() -> showResult(result.code, result.state));
 });
 ```
 
-Use `init(activity, environment, provider, listener, 60_000L)` and `stopTracking(60_000L)` the same way. `isSuccess()` checks for `OK`. For employees, initialization can succeed while OUT. Start requires a verified IN and permission to track. Watch `onStatus` for GPS readiness.
+Start allows up to 90 seconds in total, including server confirmation. A shorter timeout limits the entire call. Use `init(activity, environment, provider, listener, 60_000L)` and `stopTracking(60_000L)` the same way. `isSuccess()` checks for `OK`. For employees, initialization can succeed while OUT. Start requires a verified IN and permission to track. Watch `onStatus` for GPS readiness.
 
 For missing permissions or `GPS_FIX_UNAVAILABLE`, follow the [status guide](permissions.md#session-status). If the server declines an action, native apps can read `result.reasonCode` or implement `onTrackingDenied(requested, reasonCode)`. On `NETWORK_ERROR`, `BACKEND_ERROR`, `TIMEOUT` or `IN_OUT_UNCONFIRMED`, check the next verified state before retrying. A timeout can occur after the server received the request.
 

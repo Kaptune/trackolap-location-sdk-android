@@ -25,7 +25,7 @@ TrackOlapLocation.requestPermissions(activity, result -> {
 
 **No thanks** blocks tracking in both permission modes until a successful review or logout. Closing a system prompt after agreeing lets the user finish later.
 
-With `HOST_MANAGED`, your app handles disclosure, consent and permissions. Explain that confirming IN and OUT requires a precise GPS location. Include background use, restart recovery, offline collection, later uploads and device, app, network and settings diagnostics. Explain any motion, signal or direction data, approximate location updates, one-time checks and simulated location reporting you enable. Recheck permissions when returning from settings.
+With `HOST_MANAGED`, your app handles disclosure, consent and permissions. Explain that confirming IN and OUT requires a precise location from GPS or, when enabled, fused location. Include background use, restart recovery, offline collection, later uploads and device, app, network and settings diagnostics. Explain any motion, signal or direction data, approximate location updates, one-time checks and simulated location reporting you enable. Recheck permissions when returning from settings.
 
 ## Ongoing notification
 
@@ -43,7 +43,12 @@ Call `init` before `startTracking`. IN alone cannot confirm GPS readiness. Read 
 | `TRACKING` | The SDK has accepted a location. |
 | `OFFLINE_TRACKING` | Locations can be saved for later delivery. |
 | `STATIONARY`, `WAITING_FOR_FIX` | Sampling has slowed or the SDK is waiting for a reading. |
-| `WAITING_FOR_GPS` | Keep the screen open while Start or Stop gets a new fix. |
+| `STARTING` | Start is in progress. Wait before tapping again. |
+| `WAITING_FOR_GPS` | Keep the screen open while Start or Stop gets a fresh location. |
+| `GPS_ACQUIRED` | A location met the accuracy requirement. |
+| `CONFIRMING_START` | Wait for the server to confirm IN. |
+| `START_CONFIRMED` | The server confirmed IN. Watch for `TRACKING` to confirm location collection. |
+| `START_TIMEOUT` | Check the latest verified IN/OUT state before retrying. |
 | `GPS_FIX_UNAVAILABLE` | Move to an area with a clear GPS signal and retry the action. |
 | `BACKGROUND_LOCATION_REQUIRED` | Allow location all the time in app permissions. |
 | `PAUSED` | Check IN/OUT and access. After a local stop, use `startTracking` to resume. |
