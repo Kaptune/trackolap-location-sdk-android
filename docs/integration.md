@@ -1,8 +1,8 @@
 # Android integration
 
-[Samples](../README.md) · [Backend setup](onboarding.md) · [Permissions and status](permissions.md) · [Framework plugins](frameworks.md)
+[Integration flow](../README.md#integration-flow) · [Samples](../README.md#try-a-sample) · [Backend setup](onboarding.md) · [Permissions and status](permissions.md) · [Framework plugins](frameworks.md)
 
-> **Sandbox limitation in 1.0.8** — Initialization works, but Start and Stop returned `BACKEND_ERROR` in our latest sandbox test. The employee remained OUT. Stop still ends local collection. Confirm IN or OUT before updating your UI. Live location and alert delivery for a new shift remain unverified.
+> **Sandbox limitation in 1.0.8** — In our latest test, Start returned `IN_OUT_UNCONFIRMED` and the employee stayed OUT. Stop confirmed the existing OUT state. We could not verify an active shift or delivery of locations and alerts. Show the state confirmed by the SDK.
 
 ## Sandbox registration
 

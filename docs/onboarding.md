@@ -1,6 +1,6 @@
 # Connect your backend
 
-[Android setup](integration.md) · [Framework setup](frameworks.md#connect-a-sandbox-build)
+[Integration flow](../README.md#integration-flow) · [Android setup](integration.md) · [Framework setup](frameworks.md#connect-a-sandbox-build)
 
 ## Why you need an API key and a session
 
