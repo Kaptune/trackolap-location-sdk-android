@@ -7,7 +7,6 @@ final class Engine {
     private String status = "IDLE";
 
     private boolean in;
-    private boolean stopped;
 
     void alert(int code, LocationBridge.Reply reply) {
         if (!active()) { reply.error("NO_SESSION"); return; }
@@ -22,19 +21,18 @@ final class Engine {
             case "init":
                 if (active()) break;
                 in = false;
-                stopped = false;
                 status = "PAUSED";
                 break;
             case "startTracking":
             case "endTracking":
                 if (!active()) { reply.error("NO_SESSION"); return; }
-                stopped = method.equals("endTracking");
-                status = in && !stopped ? "TRACKING" : "PAUSED";
+                in = method.equals("startTracking");
+                status = in ? "TRACKING" : "PAUSED";
                 break;
             case "simulatePunch":
                 if (!active()) { reply.error("NO_SESSION"); return; }
                 in = !in;
-                status = in && !stopped ? "TRACKING" : "PAUSED";
+                status = in ? "TRACKING" : "PAUSED";
                 break;
             case "refresh":
                 if (!active()) { reply.error("NO_SESSION"); return; }

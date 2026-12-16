@@ -6,7 +6,7 @@ Preview mode uses simulated data. In sandbox mode, explain what your app collect
 
 ## Consent and Android prompts
 
-By default (`SDK_MANAGED`), the SDK asks for consent and Android permissions on a visible screen when tracking is authorized. To let users review permissions first or retry, call this from a button and wait for the result.
+By default (`SDK_MANAGED`), the SDK asks for consent and Android permissions on a visible screen when tracking is authorized. Before requesting IN, call this from a button and wait for `READY`. If access is missing or Location is off, resolve the issue and call Start again.
 
 ```java
 TrackOlapLocation.requestPermissions(activity, result -> {
@@ -21,7 +21,7 @@ TrackOlapLocation.requestPermissions(activity, result -> {
 | `SETTINGS_REQUIRED`, `LOCATION_DISABLED`, `NOTIFICATIONS_DISABLED` | Offer the relevant Android settings. |
 | `BUSY`, `NOT_DECLARED` | Wait for the current prompt or check your manifest. |
 
-**No thanks** blocks tracking in both permission modes until a successful review or logout. Closing a system prompt after agreeing lets the user finish later. SDK-managed users review the updated disclosure once when upgrading to 1.0.7.
+**No thanks** blocks tracking in both permission modes until a successful review or logout. Closing a system prompt after agreeing lets the user finish later. SDK-managed users review the updated disclosure once when upgrading from 1.0.6 or earlier.
 
 With `HOST_MANAGED`, your app handles disclosure, consent and permissions. Include background use, restart recovery, offline collection and later uploads where enabled. Explain any motion, signal or direction data, approximate location updates, one-time checks and simulated location reporting you enable. Recheck permissions when returning from settings.
 
@@ -33,7 +33,7 @@ Starting from a visible screen normally needs foreground location permission. Fo
 
 ## Session status
 
-Call `init` before `startTracking`. An IN attendance result alone cannot confirm tracking. Read `onStatus` on Android or `status()` in a framework app.
+Call `init` before `startTracking`. IN alone cannot confirm GPS readiness. Read `onStatus` on Android or `status()` in a framework app.
 
 | Status | Meaning or next step |
 | --- | --- |
@@ -42,8 +42,9 @@ Call `init` before `startTracking`. An IN attendance result alone cannot confirm
 | `OFFLINE_TRACKING` | Locations can be saved for later delivery. |
 | `STATIONARY`, `WAITING_FOR_FIX` | Sampling has slowed or the SDK is waiting for a reading. |
 | `APPROXIMATE_LOCATION` | Explain why precise location may be needed. |
-| `PAUSED` | Check attendance and access. After a local stop, use `startTracking` to resume. |
+| `PAUSED` | Check IN/OUT and access. After a local stop, use `startTracking` to resume. |
 | `PERMISSION_REQUIRED`, `LOCATION_DISABLED`, `NOTIFICATIONS_DISABLED` | Offer permission review or settings. |
+| `IN_OUT_UNCONFIRMED` | Check the server state before retrying Start or Stop. |
 | `FOREGROUND_REQUIRED` | Bring the app to the foreground and refresh. |
 | `UNCONFIGURED`, `SESSION_DENIED`, `DISABLED` | Check the sandbox build, sign-in and account access. |
 | `SECURITY_ERROR`, `SERVICE_ERROR`, `DATA_ERROR` | Contact support with the status, SDK version and Android version. Omit credentials and location data. |

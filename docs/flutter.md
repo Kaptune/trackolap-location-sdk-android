@@ -15,7 +15,7 @@ gradle -p android :app:installDebug
 For sandbox testing, [extract the Maven ZIP](integration.md#1-install-the-sandbox-sdk) and use this install command instead.
 
 ```sh
-gradle -p android -PtrackolapMavenDir="/absolute/path/to/trackolap-1.0.7" :app:installDebug
+gradle -p android -PtrackolapMavenDir="/absolute/path/to/trackolap-1.0.8" :app:installDebug
 ```
 
 The sandbox ID is `com.trackolap.example.flutter`. [Connect native sign-in](frameworks.md#connect-a-sandbox-build) before starting real tracking.
@@ -50,6 +50,6 @@ Future<String> stop() => TrackOlapLocation.endTracking();
 Future<String> signOut() => TrackOlapLocation.logout();
 ```
 
-Use [the plugin API](frameworks.md#api) to check attendance, review permissions and read tracking status.
+Use [the plugin API](frameworks.md#api) to check IN/OUT, review permissions and read tracking status.
 
 See [the widget](../sample-flutter/lib/main.dart) for permission review and session controls. The [widget test](../sample-flutter/test/session_test.dart) uses a mock channel and no real locations.

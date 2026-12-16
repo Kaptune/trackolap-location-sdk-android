@@ -24,7 +24,7 @@ final class Engine {
             case "endTracking":
                 if (!open) { reply.error("NO_SESSION"); return; }
                 if (logoutReply != null) { reply.error("BUSY"); return; }
-                TrackOlapLocation.endTracking();
+                TrackOlapLocation.stopTracking();
                 status = "PAUSED";
                 reply.success(status);
                 return;

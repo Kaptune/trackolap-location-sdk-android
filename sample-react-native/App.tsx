@@ -65,13 +65,13 @@ export default function App() {
       <View style={styles.card}>
         <Text style={styles.link}>Session status</Text>
         <Text accessibilityLiveRegion="polite" style={styles.status}>{status}</Text>
-        {active && <Text style={styles.link}>Attendance · {attendance}</Text>}
+        {active && <Text style={styles.link}>State · {attendance}</Text>}
       </View>
       {!!mode && <>
         {!active ? button('init', 'Initialize SDK') : <>
           {preview && button('simulatePunch', attendance === 'IN' ? 'Simulate punch-out' : 'Simulate punch-in')}
           {button('startTracking', 'Start tracking', preview)}
-          {button('endTracking', 'End tracking', true)}
+          {button('endTracking', 'Stop tracking', true)}
           {button('refresh', 'Refresh heartbeat', true)}
         </>}
         {!preview && button('requestPermissions', 'Review permissions', true)}

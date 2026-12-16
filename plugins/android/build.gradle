@@ -17,6 +17,6 @@ android {
 }
 
 dependencies {
-    if (sandbox) api 'com.trackolap.android:location-sdk:1.0.7'
+    if (sandbox) api 'com.trackolap.android:location-sdk:1.0.8'
     testImplementation 'junit:junit:4.13.2'
 }

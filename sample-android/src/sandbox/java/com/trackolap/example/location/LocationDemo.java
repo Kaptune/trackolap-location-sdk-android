@@ -59,7 +59,7 @@ public final class LocationDemo extends DemoApplication implements TrackOlapLoca
     }
 
     @Override void endTracking() {
-        if (sessionOpen) TrackOlapLocation.endTracking();
+        if (sessionOpen) TrackOlapLocation.stopTracking();
     }
 
     @Override public void onPunchStateChanged(TrackOlapLocation.PunchState state) {

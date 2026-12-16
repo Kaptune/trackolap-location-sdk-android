@@ -8,7 +8,7 @@
     <p>Use a test account. An enabled heartbeat can start sharing real locations and device alerts, even while minimized.</p>
   }
   <section aria-live="polite">Session status<strong>{{ status() }}</strong>
-    @if (active()) { Attendance · {{ attendance() }} }
+    @if (active()) { State · {{ attendance() }} }
   </section>
   @if (mode()) {
     <fieldset [disabled]="busy()">
@@ -19,7 +19,7 @@
           <button (click)="run('simulatePunch')">{{ attendance() === 'IN' ? 'Simulate punch-out' : 'Simulate punch-in' }}</button>
         }
         <button [class.text]="mode() === 'PREVIEW'" (click)="run('startTracking')">Start tracking</button>
-        <button class="text" (click)="run('endTracking')">End tracking</button>
+        <button class="text" (click)="run('endTracking')">Stop tracking</button>
         <button class="text" (click)="run('refresh')">Refresh heartbeat</button>
       }
       @if (mode() === 'SANDBOX') {

@@ -29,7 +29,7 @@ void main() {
     for (final label in [
       'Initialize SDK',
       'Simulate punch-in',
-      'End tracking',
+      'Stop tracking',
       'Start tracking',
       'Refresh heartbeat',
       'Sign out'

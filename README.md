@@ -1,10 +1,12 @@
 # TrackOlap Location SDK for Android
 
-**1.0.7 · Sandbox · Android 7.0+ (API 24)**
+**1.0.8 · Sandbox · Android 7.0+ (API 24)**
 
-Add location tracking and device alerts to an Android app. Your app handles sign-in and attendance. The SDK manages location updates and shows an ongoing notification during tracking.
+Add location tracking and device alerts to an Android app. Your app handles sign-in. Start and Stop request IN and OUT for employees. The SDK manages location updates and shows an ongoing notification during tracking.
 
-[Download Maven ZIP](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.7/location-sdk-1.0.7-maven.zip) · [Standalone AAR](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.7/location-sdk-1.0.7.aar) · [Checksums](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.7/SHA256SUMS) · [Release notes](https://github.com/Kaptune/trackolap-location-sdk-android/releases/tag/v1.0.7)
+[Download Maven ZIP](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.8/location-sdk-1.0.8-maven.zip) · [Standalone AAR](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.8/location-sdk-1.0.8.aar) · [Checksums](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.8/SHA256SUMS) · [Release notes](https://github.com/Kaptune/trackolap-location-sdk-android/releases/tag/v1.0.8)
+
+> **Sandbox limitation in 1.0.8** — Initialization works, but Start and Stop returned `BACKEND_ERROR` in our latest sandbox test. The employee remained OUT. Stop still ends local collection. Confirm IN or OUT before updating your UI. Live location and alert delivery for a new shift remain unverified.
 
 ## Try a sample
 
@@ -27,7 +29,7 @@ cd trackolap-location-sdk-android/sample-android
 gradle installDebug
 ```
 
-Open **TrackOlap Location**. Tap **Initialize SDK**, then **Simulate punch-in**. Try **End tracking** and **Start tracking**. Attendance stays IN until you simulate punch-out. Tap **Sign out** to finish.
+Open **TrackOlap Location**. Tap **Initialize SDK**, then **Start tracking** to simulate IN. Tap **Stop tracking** to simulate OUT. Tap **Sign out** to finish.
 
 ## Connect your app
 
@@ -37,8 +39,8 @@ Open **TrackOlap Location**. Tap **Initialize SDK**, then **Simulate punch-in**.
 
 Use the [Android API guide](docs/integration.md#3-initialize-and-control-tracking) or the [framework API guide](docs/frameworks.md#api) to add tracking controls.
 
-## Upgrading to 1.0.7
+## Upgrading to 1.0.8
 
-Replace the Maven package and update your dependency to `1.0.7`. The SDK asks users to review updated consent in SDK-managed mode. A local stop now survives app restarts. Call `startTracking` to resume.
+Update the Maven package and dependency together. **Stop now requests OUT**, including calls to `endTracking()`. Remove any calls used for a temporary pause. Let saved events sync before signing out.
 
-This version adds [optional recovery, offline tracking and one-time location checks](docs/integration.md#optional-android-features). Availability depends on your account settings and device permissions. Before upgrading a device with unsent data, let it finish syncing.
+Native Android apps can [wait for a result](docs/integration.md#wait-for-a-result) and opt into [device renewal](docs/onboarding.md#optional-device-renewal). Existing session providers continue to work.

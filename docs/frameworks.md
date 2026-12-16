@@ -22,20 +22,20 @@ PartnerSession.connect(provider);
 
 ## API
 
-TypeScript methods return `Promise<string>`. Dart methods return `Future<String>`.
+TypeScript methods return `Promise<string>`. Dart methods return `Future<String>`. These methods report local status. Check `punchState()` for confirmation. See the [sandbox limitation](integration.md).
 
 | Method | Purpose |
 | --- | --- |
 | `mode()` | Check for `PREVIEW` or `SANDBOX`. |
 | `requestPermissions()` | Review [consent and permissions](permissions.md). |
 | `init()` | Begin status checks. Tracking can start when authorized. |
-| `startTracking()` | Start or resume tracking for an eligible user. |
-| `endTracking()` | Stop collection and stay signed in. [Saved events](integration.md#pending-uploads) may still sync. |
+| `startTracking()` | Request IN after reviewing permissions. |
+| `endTracking()` | Stop collection and request OUT. [Saved events](integration.md#pending-uploads) may still sync. |
 | `status()` | Read the current [tracking status](permissions.md#session-status). |
 | `punchState()` | Read `IN`, `OUT`, `UNKNOWN` or `NOT_APPLICABLE`. |
-| `refresh()` | Recheck after your app changes attendance. |
+| `refresh()` | Recheck IN/OUT without changing it. |
 | `sendAlert(code)` | Submit a [device alert](integration.md#device-alerts). |
-| `simulatePunch()` | Toggle attendance in preview only. |
+| `simulatePunch()` | Simulate a server state change in preview only. |
 | `logout()` | [Sign out](integration.md#4-stop-and-change-accounts) and clear pending events. |
 
 For `SIGN_IN_REQUIRED`, connect your native provider. For `NO_SESSION`, call `init()` first. For `BUSY`, wait for the current action to finish.

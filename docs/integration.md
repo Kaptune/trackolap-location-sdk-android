@@ -2,6 +2,8 @@
 
 [Samples](../README.md) · [Backend setup](onboarding.md) · [Permissions and status](permissions.md) · [Framework plugins](frameworks.md)
 
+> **Sandbox limitation in 1.0.8** — Initialization works, but Start and Stop returned `BACKEND_ERROR` in our latest sandbox test. The employee remained OUT. Stop still ends local collection. Confirm IN or OUT before updating your UI. Live location and alert delivery for a new shift remain unverified.
+
 ## Sandbox registration
 
 1. Sign in to the [Partner SDK portal](https://local.trackwick.com/manager/admin/organization/partner-sdk/list) and create an application.
@@ -12,17 +14,17 @@ To read the values, call `TrackOlapLocation.installation(applicationContext, Tra
 
 ## 1. Install the sandbox SDK
 
-Download the [Maven ZIP](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.7/location-sdk-1.0.7-maven.zip) and [SHA256SUMS](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.7/SHA256SUMS). From the download folder, verify and extract the package.
+Download the [Maven ZIP](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.8/location-sdk-1.0.8-maven.zip) and [SHA256SUMS](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.8/SHA256SUMS). From the download folder, verify and extract the package.
 
 ```sh
-grep -F '  location-sdk-1.0.7-maven.zip' SHA256SUMS | shasum -a 256 -c - &&
-  unzip location-sdk-1.0.7-maven.zip -d trackolap-1.0.7
+grep -F '  location-sdk-1.0.8-maven.zip' SHA256SUMS | shasum -a 256 -c - &&
+  unzip location-sdk-1.0.8-maven.zip -d trackolap-1.0.8
 ```
 
 Use the absolute path to the extracted folder containing `com/`. To run the [native sample](../sample-android), run this from `sample-android`.
 
 ```sh
-gradle -PtrackolapMavenDir="/absolute/path/to/trackolap-1.0.7" installDebug
+gradle -PtrackolapMavenDir="/absolute/path/to/trackolap-1.0.8" installDebug
 ```
 
 For your own app, add the repository inside `dependencyResolutionManagement.repositories` in [settings.gradle](../sample-android/settings.gradle) and the dependency in your app module.
@@ -36,7 +38,7 @@ exclusiveContent {
 
 // app/build.gradle
 dependencies {
-    implementation 'com.trackolap.android:location-sdk:1.0.7'
+    implementation 'com.trackolap.android:location-sdk:1.0.8'
 }
 ```
 
@@ -83,15 +85,32 @@ TrackOlapLocation.init(activity, TrackOlapLocation.Environment.SANDBOX,
         provider, listener);
 ```
 
-`init` starts periodic status checks. Tracking can start on the first check when permitted and the employee is IN. Repeating `init` keeps the current session. Assets have no attendance requirement.
+`init` starts periodic status checks. Tracking can start on the first check when permitted and the employee is IN. Repeating `init` keeps the current session. IN and OUT apply only to employees.
 
 | Call on `TrackOlapLocation` | When to use it |
 | --- | --- |
-| `startTracking(activity)` | Start or resume. Returns the last attendance state immediately. Watch `onStatus` for the result. |
-| `endTracking()` | Stop collection, including across restarts. Status checks and authorized uploads can continue. |
-| `punchState()` | Read the latest attendance state. |
-| `refresh(activity)` | Recheck after your app records a punch-in or punch-out. |
+| `startTracking(activity)` | Request IN after permission review. Returns the previous state. Watch `onPunchStateChanged` and `onStatus`. |
+| `stopTracking()` or `endTracking()` | Stop locally immediately and request OUT. Authorized uploads can continue. |
+| `punchState()` | Read the latest verified IN/OUT state. |
+| `refresh(activity)` | Check the server state without requesting IN or OUT. |
 | `logout(context)` | Sign out and clear local data. |
+
+### Wait for a result
+
+On native Android, add a timeout in milliseconds to `init`, `startTracking` or `stopTracking`. Use an app worker thread. Keep calls without a timeout on the main thread.
+
+```java
+// Inside a Start button handler, after initialization and permission review
+executor.execute(() -> {
+    TrackOlapLocation.ControlResult result =
+            TrackOlapLocation.startTracking(activity, 20_000L);
+    activity.runOnUiThread(() -> showResult(result.code, result.state));
+});
+```
+
+Use `init(activity, environment, provider, listener, 20_000L)` and `stopTracking(20_000L)` the same way. `isSuccess()` checks for `OK`. For employees, initialization can succeed while OUT. Start requires a verified IN and permission to track. Watch `onStatus` for GPS readiness.
+
+On `PERMISSION_REQUIRED` or `LOCATION_DISABLED`, resolve the issue before starting. On `NETWORK_ERROR`, `BACKEND_ERROR`, `TIMEOUT` or `IN_OUT_UNCONFIRMED`, check the next verified state before retrying. A timeout can occur after the server received the request.
 
 ### Location sampling
 
@@ -107,7 +126,7 @@ Saved locations and alerts can sync after a stop, while OUT or on a later shift,
 
 ## 4. Stop and change accounts
 
-Use `endTracking()` for a pause. **Logout clears unsent data and saved consent.** Call `logout(context)` before switching users. Wait for `STOPPED`. If you receive `REVOCATION_PENDING`, retry revocation on your backend.
+Confirm OUT before signing out. Stop requests OUT even if location permission was revoked. **Logout clears unsent data and saved consent.** Call `logout(context)` before switching users. Wait for `STOPPED`. If you receive `REVOCATION_PENDING`, retry revocation on your backend.
 
 After a process restart, call `init` again once sign-in is restored. To sign out before initialization, use `logout(context, TrackOlapLocation.Environment.SANDBOX, provider, listener)` with the previous user’s provider, or revoke the session on your backend and call `logout(context)`.
 
@@ -116,6 +135,6 @@ After a process restart, call `init` again once sign-in is restored. To sign out
 These native APIs require the corresponding account settings and [permissions](permissions.md). Framework apps can integrate them in native Android code.
 
 - **One-time location** — Call `captureLocation(activity, callback)` from a visible screen during authorized tracking. Use the returned point only on `CaptureResult.SUCCESS`.
-- **Attendance areas** — Call `validatePunchLocation(activity, action, fix)` with `PunchState.IN` or `OUT` and a fresh location. `INSIDE` passes the local check. Your app still records attendance.
+- **IN/OUT areas** — Call `validatePunchLocation(activity, action, fix)` with `PunchState.IN` or `OUT` and a fresh location. `INSIDE` passes the local check. This check alone never requests IN or OUT.
 - **Restart recovery** — Implement `TrackOlapLocation.RecoveryProvider` on your Android `Application`. In `restoreTrackingSession(environment)` return a `RecoverySession` with the same provider, listener, permission mode and notification settings. Return `null` without a signed-in user and current consent. An authenticated push can request a recheck via `onRecoveryPush(context)`.
 - **Offline tracking** — When enabled, tracking can continue for up to 15 days, subject to authorization. For offline restart, override `SessionProvider.matchesOfflineOwner(customerId, assetType, assetId)`. Return true only when all three match the locally signed-in account and consent is current. Uploads wait for reconnection. A local stop takes effect immediately.

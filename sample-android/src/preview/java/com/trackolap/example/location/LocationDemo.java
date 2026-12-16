@@ -4,7 +4,7 @@ import android.app.Activity;
 
 /** Simulates UI transitions only. This build has no location or network permissions. */
 public final class LocationDemo extends DemoApplication {
-    private boolean open, in, stopped, signedOut;
+    private boolean open, in, signedOut;
 
     @Override boolean sandbox() { return false; }
 
@@ -13,7 +13,7 @@ public final class LocationDemo extends DemoApplication {
             show(getString(signedOut ? R.string.stopped : R.string.idle), R.string.initialize, false, false);
             return;
         }
-        String status = getString(in && !stopped ? R.string.active : R.string.paused);
+        String status = getString(in ? R.string.active : R.string.paused);
         show(getString(R.string.attendance, status, in ? "IN" : "OUT"),
                 in ? R.string.pause_preview : R.string.resume_preview, true, false);
     }
@@ -25,17 +25,17 @@ public final class LocationDemo extends DemoApplication {
     }
 
     @Override void startTracking(Activity activity) {
-        stopped = false;
+        in = true;
         render();
     }
 
     @Override void endTracking() {
-        stopped = true;
+        in = false;
         render();
     }
 
     @Override void logout() {
-        open = in = stopped = false;
+        open = in = false;
         signedOut = true;
         render();
     }

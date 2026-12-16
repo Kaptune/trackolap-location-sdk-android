@@ -4,13 +4,13 @@
     <string name="preview">OFFLINE PREVIEW</string>
     <string name="sandbox">SANDBOX</string>
     <string name="preview_note">Simulate a work session. This preview does not request permissions, read your location or send data.</string>
-    <string name="sandbox_note">Use an approved test account. An enabled heartbeat can start sharing real locations and device alerts, even while the app is minimized.</string>
+    <string name="sandbox_note">Use a test account. IN and OUT requests may fail in this sandbox. An enabled heartbeat can start sharing real locations and device alerts, even while the app is minimized.</string>
     <string name="session">Session status</string>
     <string name="idle">Ready to initialize</string>
     <string name="initialize">Initialize SDK</string>
     <string name="start_tracking">Start tracking</string>
-    <string name="end_tracking">End tracking</string>
-    <string name="attendance">%1$s\nAttendance · %2$s</string>
+    <string name="end_tracking">Stop tracking</string>
+    <string name="attendance">%1$s\nState · %2$s</string>
     <string name="permissions">Review permissions</string>
     <string name="sign_out">Sign out</string>
 </resources>

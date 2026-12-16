@@ -143,7 +143,7 @@ class _SessionPageState extends State<SessionPage> {
                     Semantics(
                         liveRegion: true,
                         child: Text(status, style: theme.titleLarge)),
-                    if (active) Text('Attendance · $attendance'),
+                    if (active) Text('State · $attendance'),
                   ]),
             ),
             if (mode.isNotEmpty) ...[
@@ -174,7 +174,7 @@ class _SessionPageState extends State<SessionPage> {
                 TextButton(
                     onPressed:
                         busy ? null : () => run(TrackOlapLocation.endTracking),
-                    child: const Text('End tracking')),
+                    child: const Text('Stop tracking')),
                 TextButton(
                     onPressed:
                         busy ? null : () => run(TrackOlapLocation.refresh),

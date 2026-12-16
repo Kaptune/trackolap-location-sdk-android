@@ -49,17 +49,20 @@ Content-Type: application/json
     "environment": "sandbox",
     "packageName": "com.example.fieldapp",
     "certificateSha256": "<installation.certificateSha256>",
+    "sdkVersion": "<installation.sdkVersion>",
     "publicKey": "<installation.publicKey>",
     "id": "<installation.id>"
   }
 }
 ```
 
-For an asset, use `ASSET` and its ID. Copy installation values from the SDK. If your session API accepts `installation.sdkVersion`, forward the SDK-provided value too.
+For an asset, use `ASSET` and its ID. Copy installation values from the SDK.
 
 On `ISSUED`, save the session ID, tokens and expiries securely for that user and installation. Return only the access token and any required expiry information to the app.
 
 ## Automatic token renewal
+
+The following steps apply to the default provider.
 
 Access tokens last up to **24 hours** and each refresh token lasts up to **30 days**. Neither can outlast the session, which ends at most **90 days** after creation.
 
@@ -76,5 +79,11 @@ Use the same headers and `${S2S_BASE_URL}/cust/1/api/partner/sdk/session` prefix
 | Sign out | `POST /revoke` with `{"sessionId":"<session-id>"}` |
 
 Run one refresh at a time per session. On `REFRESHED`, save both replacement tokens together before returning the new access token. Reusing an old refresh token can revoke the session. If access was revoked, require sign-in again.
+
+## Optional device renewal
+
+For enabled native Android integrations, create a new session with `"renewalMode": "DEVICE"` at the top level. Return the initial access token and the session’s `customerId`, `assetType`, `assetId` and `sessionId` to the authenticated app. Keep the API key on your server.
+
+Implement `TrackOlapLocation.DeviceSessionProvider`. In `matchesSession(customerId, assetType, assetId, sessionId)`, check all four values against the locally signed-in account after every restart. Return false when signed out. Supply the initial token through `accessToken(installation, false)`. The SDK renews directly. Keep backend revocation on logout.
 
 [Sign out](integration.md#4-stop-and-change-accounts) before switching users. Retry failed revocation on your backend.
