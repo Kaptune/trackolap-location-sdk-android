@@ -12,8 +12,8 @@ android {
         if (!withSdk) applicationIdSuffix '.preview'
         minSdk 24
         targetSdk 36
-        versionCode 10
-        versionName '1.0.9'
+        versionCode 11
+        versionName '1.0.10'
     }
 
     sourceSets {
@@ -32,7 +32,7 @@ android {
 
 dependencies {
     if (withSdk) {
-        implementation 'com.trackolap.android:location-sdk:1.0.9'
+        implementation 'com.trackolap.android:location-sdk:1.0.10'
     } else {
         testImplementation 'junit:junit:4.13.2'
         testImplementation 'org.robolectric:robolectric:4.13'

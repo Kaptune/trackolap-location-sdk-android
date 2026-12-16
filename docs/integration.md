@@ -12,17 +12,17 @@ To read the values, call `TrackOlapLocation.installation(applicationContext, Tra
 
 ## 1. Install the sandbox SDK
 
-Download the [Maven ZIP](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.9/location-sdk-1.0.9-maven.zip) and [SHA256SUMS](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.9/SHA256SUMS). From the download folder, verify and extract the package.
+Download the [Maven ZIP](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.10/location-sdk-1.0.10-maven.zip) and [SHA256SUMS](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.10/SHA256SUMS). From the download folder, verify and extract the package.
 
 ```sh
-grep -F '  location-sdk-1.0.9-maven.zip' SHA256SUMS | shasum -a 256 -c - &&
-  unzip location-sdk-1.0.9-maven.zip -d trackolap-1.0.9
+grep -F '  location-sdk-1.0.10-maven.zip' SHA256SUMS | shasum -a 256 -c - &&
+  unzip location-sdk-1.0.10-maven.zip -d trackolap-1.0.10
 ```
 
 Use the absolute path to the extracted folder containing `com/`. To run the [native sample](../sample-android), run this from `sample-android`.
 
 ```sh
-gradle -PtrackolapMavenDir="/absolute/path/to/trackolap-1.0.9" installDebug
+gradle -PtrackolapMavenDir="/absolute/path/to/trackolap-1.0.10" installDebug
 ```
 
 For your own app, add the repository inside `dependencyResolutionManagement.repositories` in [settings.gradle](../sample-android/settings.gradle) and the dependency in your app module.
@@ -36,7 +36,7 @@ exclusiveContent {
 
 // app/build.gradle
 dependencies {
-    implementation 'com.trackolap.android:location-sdk:1.0.9'
+    implementation 'com.trackolap.android:location-sdk:1.0.10'
 }
 ```
 
@@ -88,7 +88,7 @@ TrackOlapLocation.init(activity, TrackOlapLocation.Environment.SANDBOX,
 | Call on `TrackOlapLocation` | When to use it |
 | --- | --- |
 | `startTracking(activity)` | Get a fresh GPS fix and request IN. Returns the previous state. Watch `onPunchStateChanged` and `onStatus`. |
-| `stopTracking()` or `endTracking()` | Stop local tracking immediately, then get a fresh GPS fix and request OUT. Authorized uploads can continue. |
+| `stopTracking()` or `endTracking()` | Stop local tracking immediately and request OUT. Keep the screen open for a fresh GPS fix. Authorized uploads can continue. |
 | `punchState()` | Read the latest verified IN/OUT state. |
 | `refresh(activity)` | Check the server state without requesting IN or OUT. |
 | `logout(context)` | Sign out and clear local data. |
@@ -137,4 +137,4 @@ These native APIs require the corresponding account settings and [permissions](p
 - **One-time location** — Call `captureLocation(activity, callback)` from a visible screen during authorized tracking. Use the returned point only on `CaptureResult.SUCCESS`.
 - **IN/OUT areas** — Call `validatePunchLocation(activity, action, fix)` with `PunchState.IN` or `OUT` and a fresh location. `INSIDE` passes the local check. This check alone never requests IN or OUT.
 - **Restart recovery** — Implement `TrackOlapLocation.RecoveryProvider` on your Android `Application`. In `restoreTrackingSession(environment)` return a `RecoverySession` with the same provider, listener, permission mode and notification settings. Return `null` without a signed-in user and current consent. An authenticated push can request a recheck via `onRecoveryPush(context)`.
-- **Offline tracking** — When enabled, tracking can continue for up to 15 days, subject to authorization. For offline restart, override `SessionProvider.matchesOfflineOwner(customerId, assetType, assetId)`. Return true only when all three match the locally signed-in account and consent is current. Uploads wait for reconnection. A local stop takes effect immediately.
+- **Offline tracking** — When enabled, tracking can continue for up to 7 days, subject to authorization. For offline restart, override `SessionProvider.matchesOfflineOwner(customerId, assetType, assetId)`. Return true only when all three match the locally signed-in account and consent is current. Uploads wait for reconnection. A local stop takes effect immediately.

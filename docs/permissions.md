@@ -23,9 +23,9 @@ TrackOlapLocation.requestPermissions(activity, result -> {
 | `SETTINGS_REQUIRED`, `LOCATION_DISABLED`, `NOTIFICATIONS_DISABLED` | Offer the relevant Android settings. |
 | `BUSY`, `NOT_DECLARED` | Wait for the current prompt or check your manifest. |
 
-**No thanks** blocks tracking in both permission modes until a successful review or logout. Closing a system prompt after agreeing lets the user finish later. SDK-managed users review the updated disclosure once when upgrading to 1.0.9.
+**No thanks** blocks tracking in both permission modes until a successful review or logout. Closing a system prompt after agreeing lets the user finish later.
 
-With `HOST_MANAGED`, your app handles disclosure, consent and permissions. Explain that employee Start and Stop each send a precise GPS location. Include background use, restart recovery, offline collection, later uploads and device, app, network and settings diagnostics. Explain any motion, signal or direction data, approximate location updates, one-time checks and simulated location reporting you enable. Recheck permissions when returning from settings.
+With `HOST_MANAGED`, your app handles disclosure, consent and permissions. Explain that confirming IN and OUT requires a precise GPS location. Include background use, restart recovery, offline collection, later uploads and device, app, network and settings diagnostics. Explain any motion, signal or direction data, approximate location updates, one-time checks and simulated location reporting you enable. Recheck permissions when returning from settings.
 
 ## Ongoing notification
 

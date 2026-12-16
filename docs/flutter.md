@@ -15,7 +15,7 @@ gradle -p android :app:installDebug
 For sandbox testing, [extract the Maven ZIP](integration.md#1-install-the-sandbox-sdk) and use this install command instead.
 
 ```sh
-gradle -p android -PtrackolapMavenDir="/absolute/path/to/trackolap-1.0.9" :app:installDebug
+gradle -p android -PtrackolapMavenDir="/absolute/path/to/trackolap-1.0.10" :app:installDebug
 ```
 
 The sandbox ID is `com.trackolap.example.flutter`. [Connect native sign-in](frameworks.md#connect-a-sandbox-build) before starting real tracking.

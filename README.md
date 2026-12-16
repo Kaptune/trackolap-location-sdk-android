@@ -1,10 +1,10 @@
 # TrackOlap Location SDK for Android
 
-**1.0.9 · Sandbox · Android 7.0+ (API 24)**
+**1.0.10 · Sandbox · Android 7.0+ (API 24)**
 
-Add location tracking and device alerts to an Android app. Your app handles sign-in. For employees, Start requests IN and Stop requests OUT. Each request includes a fresh GPS location. The SDK manages location updates and shows an ongoing notification during tracking.
+Add location tracking and device alerts to an Android app. Your app handles sign-in. For employees, Start requests IN and Stop requests OUT. Both actions require a fresh GPS location for confirmation. The SDK manages location updates and shows an ongoing notification during tracking.
 
-[Download Maven ZIP](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.9/location-sdk-1.0.9-maven.zip) · [Standalone AAR](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.9/location-sdk-1.0.9.aar) · [Checksums](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.9/SHA256SUMS) · [Release notes](https://github.com/Kaptune/trackolap-location-sdk-android/releases/tag/v1.0.9)
+[Download Maven ZIP](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.10/location-sdk-1.0.10-maven.zip) · [Standalone AAR](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.10/location-sdk-1.0.10.aar) · [Checksums](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.10/SHA256SUMS) · [Release notes](https://github.com/Kaptune/trackolap-location-sdk-android/releases/tag/v1.0.10)
 
 ## Integration flow
 
@@ -70,7 +70,7 @@ Open **TrackOlap Location**. Tap **Initialize SDK**, then **Start tracking** to 
 
 Use the [Android API guide](docs/integration.md#3-initialize-and-control-tracking) or the [framework API guide](docs/frameworks.md#api) to add tracking controls.
 
-## Upgrading to 1.0.9
+## Upgrading to 1.0.10
 
 Update the Maven package and dependency together. Review [permissions](docs/permissions.md) before starting. Enable precise location, GPS and notifications. On Android 10 and later, allow location **all the time**.
 

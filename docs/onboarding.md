@@ -68,7 +68,7 @@ Access tokens last up to **24 hours** and each refresh token lasts up to **30 da
 
 As the access token nears expiry, the SDK automatically calls `accessToken(installation, true)`. Your backend refreshes the tokens and returns the new access token without asking the user to sign in again.
 
-When enabled, **offline tracking** can continue for up to **15 days**. This does not extend token validity. Saved locations sync once the device reconnects and has permission to upload.
+When enabled, **offline tracking** can continue for up to **7 days**. This does not extend token validity. Saved locations sync once the device reconnects and has permission to upload.
 
 Use the same headers and `${S2S_BASE_URL}/cust/1/api/partner/sdk/session` prefix for these calls.
 
