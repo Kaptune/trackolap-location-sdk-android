@@ -2,7 +2,11 @@
 
 [Android setup](integration.md) · [Framework setup](frameworks.md#connect-a-sandbox-build)
 
-Your app signs the user in to your backend. Your backend creates a TrackOlap session and returns the access token to the app. Keep the customer API key and refresh token on your server.
+## Why you need an API key and a session
+
+The API key lets TrackOlap verify that your backend can create sessions for your organization. After sign-in, your backend creates a session that limits tracking access to the selected employee or asset on that app installation.
+
+Give the app only a short-lived access token. Keep the API key and refresh token on your server.
 
 ## Where each value goes
 
