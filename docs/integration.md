@@ -12,17 +12,17 @@ To read the values, call `TrackOlapLocation.installation(applicationContext, Tra
 
 ## 1. Install the sandbox SDK
 
-Download the [Maven ZIP](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.11/location-sdk-1.0.11-maven.zip) and [SHA256SUMS](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.11/SHA256SUMS). From the download folder, verify and extract the package.
+Download the [Maven ZIP](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.12/location-sdk-1.0.12-maven.zip) and [SHA256SUMS](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.12/SHA256SUMS). From the download folder, verify and extract the package.
 
 ```sh
-grep -F '  location-sdk-1.0.11-maven.zip' SHA256SUMS | shasum -a 256 -c - &&
-  unzip location-sdk-1.0.11-maven.zip -d trackolap-1.0.11
+grep -F '  location-sdk-1.0.12-maven.zip' SHA256SUMS | shasum -a 256 -c - &&
+  unzip location-sdk-1.0.12-maven.zip -d trackolap-1.0.12
 ```
 
 Use the absolute path to the extracted folder containing `com/`. To run the [native sample](../sample-android), run this from `sample-android`.
 
 ```sh
-gradle -PtrackolapMavenDir="/absolute/path/to/trackolap-1.0.11" installDebug
+gradle -PtrackolapMavenDir="/absolute/path/to/trackolap-1.0.12" installDebug
 ```
 
 For your own app, add the repository inside `dependencyResolutionManagement.repositories` in [settings.gradle](../sample-android/settings.gradle) and the dependency in your app module.
@@ -36,7 +36,7 @@ exclusiveContent {
 
 // app/build.gradle
 dependencies {
-    implementation 'com.trackolap.android:location-sdk:1.0.11'
+    implementation 'com.trackolap.android:location-sdk:1.0.12'
 }
 ```
 
@@ -93,7 +93,7 @@ TrackOlapLocation.init(activity, TrackOlapLocation.Environment.SANDBOX,
 | `refresh(activity)` | Check the server state without requesting IN or OUT. |
 | `logout(context)` | Sign out and clear local data. |
 
-For employees, keep the app visible during both actions. Start waits up to 60 seconds for a fresh location and Stop waits up to 30 seconds. The default accuracy requirement is 40 metres or better. The SDK uses GPS and may also use high-accuracy fused location when enabled for your account. No separate location call is needed.
+For employees, keep the app visible during both actions. Start waits up to 60 seconds for a fresh location and Stop waits up to 30 seconds. The default accuracy requirement is 40 metres or better. Keep Android Location on. When GPS is unavailable, Start and Stop can use a fresh, precise fused location if your account allows it and Google Play services is available. Continuous tracking uses a separate provider setting. If Stop cannot get a fix, it still requests OUT. Check the confirmed state before signing out.
 
 On Android, the optional listener method `onGpsProgress(target, elapsedMillis, limitMillis, bestAccuracyMeters, requiredAccuracyMeters)` lets you show progress. A best accuracy of zero means no reading is available yet.
 

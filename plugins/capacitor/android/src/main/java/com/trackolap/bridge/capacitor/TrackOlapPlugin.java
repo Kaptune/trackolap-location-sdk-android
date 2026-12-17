@@ -25,6 +25,9 @@ public final class TrackOlapPlugin extends Plugin {
     @PluginMethod public void mode(PluginCall call) { invoke("mode", call); }
     @PluginMethod public void status(PluginCall call) { invoke("status", call); }
     @PluginMethod public void requestPermissions(PluginCall call) { invoke("requestPermissions", call); }
+    @PluginMethod public void recoveryStatus(PluginCall call) { invoke("recoveryStatus", call); }
+    @PluginMethod public void batteryStatus(PluginCall call) { invoke("batteryStatus", call); }
+    @PluginMethod public void showBatteryGuidance(PluginCall call) { invoke("showBatteryGuidance", call); }
     @PluginMethod public void init(PluginCall call) { invoke("init", call); }
     @PluginMethod public void startTracking(PluginCall call) { invoke("startTracking", call); }
     @PluginMethod public void endTracking(PluginCall call) { invoke("endTracking", call); }

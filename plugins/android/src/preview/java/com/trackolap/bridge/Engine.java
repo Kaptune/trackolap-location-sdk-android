@@ -16,6 +16,9 @@ final class Engine {
     void call(Activity activity, String method, LocationBridge.Reply reply) {
         switch (method) {
             case "mode": reply.success("PREVIEW"); return;
+            case "batteryStatus":
+            case "recoveryStatus":
+            case "showBatteryGuidance":
             case "requestPermissions": reply.success("SIMULATED"); return;
             case "punchState": reply.success(active() ? (in ? "IN" : "OUT") : "UNKNOWN"); return;
             case "init":

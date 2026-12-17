@@ -1,10 +1,10 @@
 # TrackOlap Location SDK for Android
 
-**1.0.11 · Sandbox · Android 7.0+ (API 24)**
+**1.0.12 · Sandbox · Android 7.0+ (API 24)**
 
-Add location tracking and device alerts to an Android app. Your app handles sign-in. For employees, Start requests IN and Stop requests OUT. Both actions require a fresh, precise location for confirmation. The SDK manages location updates and shows an ongoing notification during tracking.
+Add location tracking and device alerts to an Android app. Your app handles sign-in. For employees, Start requests IN and Stop requests OUT. Start requires a fresh, precise location. Check the confirmed OUT state after Stop. The SDK manages location updates and shows an ongoing notification during tracking.
 
-[Download Maven ZIP](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.11/location-sdk-1.0.11-maven.zip) · [Standalone AAR](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.11/location-sdk-1.0.11.aar) · [Checksums](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.11/SHA256SUMS) · [Release notes](https://github.com/Kaptune/trackolap-location-sdk-android/releases/tag/v1.0.11)
+[Download Maven ZIP](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.12/location-sdk-1.0.12-maven.zip) · [Standalone AAR](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.12/location-sdk-1.0.12.aar) · [Checksums](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.12/SHA256SUMS) · [Release notes](https://github.com/Kaptune/trackolap-location-sdk-android/releases/tag/v1.0.12)
 
 ## Integration flow
 
@@ -31,7 +31,7 @@ sequenceDiagram
         A->>T: Upload locations and alerts
     end
     opt Employee taps Stop
-        A->>T: stopTracking() requests OUT with a location fix
+        A->>T: stopTracking() requests OUT with a fix if available
         T-->>A: Return current state
     end
 ```
@@ -70,10 +70,10 @@ Open **TrackOlap Location**. Tap **Initialize SDK**, then **Start tracking** to 
 
 Use the [Android API guide](docs/integration.md#3-initialize-and-control-tracking) or the [framework API guide](docs/frameworks.md#api) to add tracking controls.
 
-## Upgrading to 1.0.11
+## Upgrading to 1.0.12
 
-Update the Maven package and dependency together. Review [permissions](docs/permissions.md) before starting. Enable precise location, GPS and notifications. On Android 10 and later, allow location **all the time**.
+Update the Maven package and dependency together. Review [permissions](docs/permissions.md) before starting. Turn on Android Location and allow precise location and notifications. On Android 10 and later, allow location **all the time**.
 
-Keep the app visible while Start or Stop gets a fresh location fix. Stop ends local tracking immediately. Confirm OUT before signing out.
+Keep the app visible during Start and Stop. If your account allows it, both actions can use [fused location](docs/integration.md#3-initialize-and-control-tracking) when GPS is unavailable. Stop ends local tracking immediately. Confirm OUT before signing out.
 
 Native Android apps can [wait for a result](docs/integration.md#wait-for-a-result) and opt into [device renewal](docs/onboarding.md#optional-device-renewal). Existing session providers continue to work.

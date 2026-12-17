@@ -2,7 +2,7 @@
 
 [React Native](react-native.md) · [Angular + Capacitor](angular-capacitor.md) · [Flutter](flutter.md)
 
-Each sample runs in preview until you supply the [Maven package](integration.md#1-install-the-sandbox-sdk). The plugins support Android. Use the native Android APIs for optional one-time location, area checks and restart recovery.
+Each sample runs in preview until you supply the [Maven package](integration.md#1-install-the-sandbox-sdk). The plugins support Android. Use native Android APIs for optional one-time location and area checks. See [restart recovery](#restart-recovery) for background setup.
 
 ## Connect a sandbox build
 
@@ -33,12 +33,23 @@ TypeScript methods return `Promise<string>`. Dart methods return `Future<String>
 | `endTracking()` | Stop collection and request OUT. [Saved events](integration.md#pending-uploads) may still sync. |
 | `status()` | Read the current [tracking status](permissions.md#session-status). |
 | `punchState()` | Read `IN`, `OUT`, `UNKNOWN` or `NOT_APPLICABLE`. |
+| `recoveryStatus()` | Check whether the Android host implements recovery (`CONFIGURED` or `HOST_REQUIRED`). |
+| `batteryStatus()` | Check battery optimization (`OPTIMIZED`, `EXEMPT` or `UNKNOWN`). |
+| `showBatteryGuidance()` | Show optional battery guidance in response to a user action. |
 | `refresh()` | Recheck IN/OUT without changing it. |
 | `sendAlert(code)` | Submit a [device alert](integration.md#device-alerts). |
 | `simulatePunch()` | Simulate a server state change in preview only. |
 | `logout()` | [Sign out](integration.md#4-stop-and-change-accounts) and clear pending events. |
 
 For `SIGN_IN_REQUIRED`, connect your native provider. For `NO_SESSION`, call `init()` first. For `BUSY`, wait for the current action to finish.
+
+## Restart recovery
+
+For optional recovery after Android closes the process, implement [`PartnerSession.RecoveryHost`](../plugins/android/src/sandbox/java/com/trackolap/bridge/PartnerSession.java) on your Android `Application` in the sandbox build. Register it in the manifest. React Native apps can use the existing `MainApplication`.
+
+In `restoreLocationProvider()`, check sign-in and consent in native storage before the framework starts. Return the same provider instance used by `PartnerSession.connect()` for that user, or `null` if unavailable. Keep network calls out of this callback. For offline recovery, implement `matchesOfflineOwner` to verify the customer, asset type, asset ID and consent. For device renewal, also check the session ID in `matchesSession`.
+
+Call `init()` when the app becomes visible again. Android may require reopening after a force-stop. Battery optimization exemption is optional.
 
 ## Reuse the source
 

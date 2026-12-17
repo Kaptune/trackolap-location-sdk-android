@@ -12,6 +12,9 @@ abstract final class TrackOlapLocation {
   static Future<String> mode() => _call('mode');
   static Future<String> status() => _call('status');
   static Future<String> requestPermissions() => _call('requestPermissions');
+  static Future<String> recoveryStatus() => _call('recoveryStatus');
+  static Future<String> batteryStatus() => _call('batteryStatus');
+  static Future<String> showBatteryGuidance() => _call('showBatteryGuidance');
   static Future<String> init() => _call('init');
   static Future<String> startTracking() => _call('startTracking');
   static Future<String> endTracking() => _call('endTracking');

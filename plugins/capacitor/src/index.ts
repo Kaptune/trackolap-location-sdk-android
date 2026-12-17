@@ -5,6 +5,9 @@ interface AndroidBridge {
   mode(): Result;
   status(): Result;
   requestPermissions(): Result;
+  recoveryStatus(): Result;
+  batteryStatus(): Result;
+  showBatteryGuidance(): Result;
   init(): Result;
   startTracking(): Result;
   endTracking(): Result;
@@ -24,6 +27,9 @@ export const TrackOlapLocation = {
   mode: () => native.mode().then(unwrap),
   status: () => native.status().then(unwrap),
   requestPermissions: () => native.requestPermissions().then(unwrap),
+  recoveryStatus: () => native.recoveryStatus().then(unwrap),
+  batteryStatus: () => native.batteryStatus().then(unwrap),
+  showBatteryGuidance: () => native.showBatteryGuidance().then(unwrap),
   init: () => native.init().then(unwrap),
   startTracking: () => native.startTracking().then(unwrap),
   endTracking: () => native.endTracking().then(unwrap),

@@ -10,6 +10,8 @@ final class Engine {
     private boolean reviewing;
     private LocationBridge.Reply logoutReply;
 
+    boolean signingOut() { return logoutReply != null; }
+
     boolean active() { return open && logoutReply == null; }
 
     void alert(int code, LocationBridge.Reply reply) {
@@ -19,8 +21,22 @@ final class Engine {
 
     void call(Activity activity, String method, LocationBridge.Reply reply) {
         switch (method) {
+            case "recoveryStatus":
+                reply.success(activity.getApplication() instanceof TrackOlapLocation.RecoveryProvider
+                        ? "CONFIGURED" : "HOST_REQUIRED");
+                return;
+            case "batteryStatus":
+                android.os.PowerManager power = activity.getSystemService(android.os.PowerManager.class);
+                reply.success(power == null ? "UNKNOWN" :
+                        power.isIgnoringBatteryOptimizations(activity.getPackageName()) ? "EXEMPT" : "OPTIMIZED");
+                return;
+            case "showBatteryGuidance":
+                if (reviewing || signingOut()) { reply.error("BUSY"); return; }
+                TrackOlapLocation.showBatteryGuidance(activity);
+                reply.success("SHOWN");
+                return;
             case "mode": reply.success("SANDBOX"); return;
-            case "punchState": reply.success(open ? TrackOlapLocation.punchState().name() : "UNKNOWN"); return;
+            case "punchState": reply.success(PartnerSession.current != null ? TrackOlapLocation.punchState().name() : "UNKNOWN"); return;
             case "endTracking":
                 if (!open) { reply.error("NO_SESSION"); return; }
                 if (logoutReply != null) { reply.error("BUSY"); return; }
@@ -73,10 +89,13 @@ final class Engine {
             case "init":
                 PartnerSession user = PartnerSession.current;
                 if (user == null) { reply.error("SIGN_IN_REQUIRED"); return; }
+                // Let the SDK reattach the visible host to a recovered run, or replace
+                // a failed background attempt. A live session keeps the same provider.
                 TrackOlapLocation.init(activity, TrackOlapLocation.Environment.SANDBOX,
                         user.provider, this::update);
+                if (!open && !status.equals("TRACKING") && !status.equals("OFFLINE_TRACKING")
+                        && !status.equals("STATIONARY")) status = "CONNECTING";
                 open = true;
-                status = "CONNECTING";
                 break;
             case "startTracking":
                 if (!open) { reply.error("NO_SESSION"); return; }
@@ -91,8 +110,21 @@ final class Engine {
         reply.success(status);
     }
 
-    private void update(TrackOlapLocation.Status event) {
+    void update(TrackOlapLocation.Status event) {
+        if (signingOut() && event != TrackOlapLocation.Status.STOPPED
+                && event != TrackOlapLocation.Status.REVOCATION_PENDING
+                && event != TrackOlapLocation.Status.DATA_ERROR) return;
         status = event.name();
+        switch (event) {
+            case SESSION_DENIED:
+            case DISABLED:
+            case SECURITY_ERROR:
+            case DATA_ERROR:
+            case UNCONFIGURED:
+                open = false;
+                break;
+            default: break;
+        }
         if (logoutReply != null) {
             LocationBridge.Reply reply = logoutReply;
             logoutReply = null;

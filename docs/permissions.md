@@ -6,7 +6,7 @@ Preview mode uses simulated data. In sandbox mode, explain what your app collect
 
 ## Consent and Android prompts
 
-Tracking requires precise location, GPS and notifications, including the tracking notification channel. On Android 10 and later it also requires **Allow all the time**. The SDK declares background location in its manifest. Review your app’s disclosure and distribution requirements before upgrading.
+Turn on Android Location and allow precise location and notifications, including the tracking notification channel. GPS-only tracking requires GPS. When enabled for your account, Start and Stop can also use fused location. On Android 10 and later it also requires **Allow all the time**. The SDK declares background location in its manifest. Review your app’s disclosure and distribution requirements before upgrading.
 
 In the default `SDK_MANAGED` mode, call this from a visible screen and wait for `READY`. The SDK requests background access separately. On Android 11 and later, follow the prompt to open the app’s location settings.
 
@@ -25,13 +25,13 @@ TrackOlapLocation.requestPermissions(activity, result -> {
 
 **No thanks** blocks tracking in both permission modes until a successful review or logout. Closing a system prompt after agreeing lets the user finish later.
 
-With `HOST_MANAGED`, your app handles disclosure, consent and permissions. Explain that confirming IN and OUT requires a precise location from GPS or, when enabled, fused location. Include background use, restart recovery, offline collection, later uploads and device, app, network and settings diagnostics. Explain any motion, signal or direction data, approximate location updates, one-time checks and simulated location reporting you enable. Recheck permissions when returning from settings.
+With `HOST_MANAGED`, your app handles disclosure, consent and permissions. Explain how Start and Stop use precise location from GPS or, when enabled, fused location. Include background use, restart recovery, offline collection, later uploads and device, app, network and settings diagnostics. Explain any motion, signal or direction data, approximate location updates, one-time checks and simulated location reporting you enable. Recheck permissions when returning from settings.
 
 ## Ongoing notification
 
 The SDK shows a foreground service notification while tracking. Tracking can continue when the app is minimized. A paused notification means collection has paused. Blocking notifications pauses tracking.
 
-Stop immediately ends local tracking. To confirm OUT, keep the app visible with precise location and GPS enabled. OUT can still work if background or notification access was revoked.
+Stop immediately ends local tracking. To confirm OUT, keep the app visible with precise location enabled. Check the confirmed state if no fix is available. OUT can still work if background or notification access was revoked.
 
 ## Session status
 

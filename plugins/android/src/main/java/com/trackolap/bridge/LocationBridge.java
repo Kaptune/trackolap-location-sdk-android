@@ -11,7 +11,7 @@ public final class LocationBridge {
         void error(String code);
     }
 
-    private static final Engine engine = new Engine();
+    static final Engine engine = new Engine();
 
     private LocationBridge() {}
 
@@ -23,7 +23,8 @@ public final class LocationBridge {
         new Handler(Looper.getMainLooper()).post(() -> {
             String action = method.equals("start") ? "init" : method;
             if (((action.equals("init") && !engine.active()) || action.equals("startTracking")
-                    || action.equals("requestPermissions") || action.equals("refresh"))
+                    || action.equals("showBatteryGuidance") || action.equals("batteryStatus")
+                    || action.equals("recoveryStatus") || action.equals("requestPermissions") || action.equals("refresh"))
                     && (activity == null || activity.isFinishing() || activity.isDestroyed()
                         || !activity.hasWindowFocus())) {
                 reply.error("FOREGROUND_REQUIRED");

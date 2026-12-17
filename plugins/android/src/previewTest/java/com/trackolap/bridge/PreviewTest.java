@@ -19,6 +19,9 @@ public class PreviewTest implements LocationBridge.Reply {
     @Test public void lifecycle() {
         assertEquals("PREVIEW", invoke("mode"));
         assertEquals("SIMULATED", invoke("requestPermissions"));
+        assertEquals("SIMULATED", invoke("recoveryStatus"));
+        assertEquals("SIMULATED", invoke("batteryStatus"));
+        assertEquals("SIMULATED", invoke("showBatteryGuidance"));
         assertEquals("IDLE", invoke("status"));
         assertEquals("PAUSED", invoke("init"));
         assertEquals("OUT", invoke("punchState"));
