@@ -7,6 +7,7 @@ interface AndroidBridge {
   requestPermissions(): Result;
   recoveryStatus(): Result;
   batteryStatus(): Result;
+  backgroundRestrictionStatus(): Result;
   showBatteryGuidance(): Result;
   init(): Result;
   startTracking(): Result;
@@ -29,6 +30,7 @@ export const TrackOlapLocation = {
   requestPermissions: () => native.requestPermissions().then(unwrap),
   recoveryStatus: () => native.recoveryStatus().then(unwrap),
   batteryStatus: () => native.batteryStatus().then(unwrap),
+  backgroundRestrictionStatus: () => native.backgroundRestrictionStatus().then(unwrap),
   showBatteryGuidance: () => native.showBatteryGuidance().then(unwrap),
   init: () => native.init().then(unwrap),
   startTracking: () => native.startTracking().then(unwrap),

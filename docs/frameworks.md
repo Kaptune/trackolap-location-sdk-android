@@ -34,12 +34,15 @@ TypeScript methods return `Promise<string>`. Dart methods return `Future<String>
 | `status()` | Read the current [tracking status](permissions.md#session-status). |
 | `punchState()` | Read `IN`, `OUT`, `UNKNOWN` or `NOT_APPLICABLE`. |
 | `recoveryStatus()` | Check whether the Android host implements recovery (`CONFIGURED` or `HOST_REQUIRED`). |
+| `backgroundRestrictionStatus()` | Check whether Android restricts background activity (`RESTRICTED`, `NOT_RESTRICTED` or `UNKNOWN`). |
 | `batteryStatus()` | Check battery optimization (`OPTIMIZED`, `EXEMPT` or `UNKNOWN`). |
 | `showBatteryGuidance()` | Show optional battery guidance in response to a user action. |
 | `refresh()` | Recheck IN/OUT without changing it. |
 | `sendAlert(code)` | Submit a [device alert](integration.md#device-alerts). |
 | `simulatePunch()` | Simulate a server state change in preview only. |
 | `logout()` | [Sign out](integration.md#4-stop-and-change-accounts) and clear pending events. |
+
+The permission review includes [optional battery guidance](permissions.md#battery-settings). The three background, battery and recovery status checks work while a dialog is open if the Android activity is still available. They return `SIMULATED` in preview mode.
 
 For `SIGN_IN_REQUIRED`, connect your native provider. For `NO_SESSION`, call `init()` first. For `BUSY`, wait for the current action to finish.
 

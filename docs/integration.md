@@ -12,17 +12,17 @@ To read the values, call `TrackOlapLocation.installation(applicationContext, Tra
 
 ## 1. Install the sandbox SDK
 
-Download the [Maven ZIP](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.12/location-sdk-1.0.12-maven.zip) and [SHA256SUMS](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.12/SHA256SUMS). From the download folder, verify and extract the package.
+Download the [Maven ZIP](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.13/location-sdk-1.0.13-maven.zip) and [SHA256SUMS](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.13/SHA256SUMS). From the download folder, verify and extract the package.
 
 ```sh
-grep -F '  location-sdk-1.0.12-maven.zip' SHA256SUMS | shasum -a 256 -c - &&
-  unzip location-sdk-1.0.12-maven.zip -d trackolap-1.0.12
+grep -F '  location-sdk-1.0.13-maven.zip' SHA256SUMS | shasum -a 256 -c - &&
+  unzip location-sdk-1.0.13-maven.zip -d trackolap-1.0.13
 ```
 
-Use the absolute path to the extracted folder containing `com/`. To run the [native sample](../sample-android), run this from `sample-android`.
+Use a fresh folder for each download, even if you previously tested the same version. Set `trackolapMavenDir` to the absolute path of the folder containing `com/`. To run the [native sample](../sample-android), run this from `sample-android`.
 
 ```sh
-gradle -PtrackolapMavenDir="/absolute/path/to/trackolap-1.0.12" installDebug
+gradle -PtrackolapMavenDir="/absolute/path/to/trackolap-1.0.13" installDebug
 ```
 
 For your own app, add the repository inside `dependencyResolutionManagement.repositories` in [settings.gradle](../sample-android/settings.gradle) and the dependency in your app module.
@@ -36,7 +36,7 @@ exclusiveContent {
 
 // app/build.gradle
 dependencies {
-    implementation 'com.trackolap.android:location-sdk:1.0.12'
+    implementation 'com.trackolap.android:location-sdk:1.0.13'
 }
 ```
 

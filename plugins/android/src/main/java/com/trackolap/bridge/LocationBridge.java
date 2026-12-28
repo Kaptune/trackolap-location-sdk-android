@@ -22,11 +22,15 @@ public final class LocationBridge {
     public static void call(Activity activity, String method, Number code, Reply reply) {
         new Handler(Looper.getMainLooper()).post(() -> {
             String action = method.equals("start") ? "init" : method;
-            if (((action.equals("init") && !engine.active()) || action.equals("startTracking")
-                    || action.equals("showBatteryGuidance") || action.equals("batteryStatus")
-                    || action.equals("recoveryStatus") || action.equals("requestPermissions") || action.equals("refresh"))
+            // A dialog may own window focus while the host activity is still available for reads.
+            boolean needsFocus = (action.equals("init") && !engine.active()) || action.equals("startTracking")
+                    || action.equals("showBatteryGuidance") || action.equals("requestPermissions")
+                    || action.equals("refresh");
+            boolean needsActivity = needsFocus || action.equals("batteryStatus")
+                    || action.equals("backgroundRestrictionStatus") || action.equals("recoveryStatus");
+            if (needsActivity
                     && (activity == null || activity.isFinishing() || activity.isDestroyed()
-                        || !activity.hasWindowFocus())) {
+                        || (needsFocus && !activity.hasWindowFocus()))) {
                 reply.error("FOREGROUND_REQUIRED");
                 return;
             }

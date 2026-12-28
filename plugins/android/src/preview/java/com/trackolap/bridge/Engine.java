@@ -17,6 +17,7 @@ final class Engine {
         switch (method) {
             case "mode": reply.success("PREVIEW"); return;
             case "batteryStatus":
+            case "backgroundRestrictionStatus":
             case "recoveryStatus":
             case "showBatteryGuidance":
             case "requestPermissions": reply.success("SIMULATED"); return;

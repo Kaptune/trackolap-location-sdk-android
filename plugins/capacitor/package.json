@@ -1,6 +1,6 @@
 {
   "name": "trackolap-location-capacitor",
-  "version": "1.0.12",
+  "version": "1.0.13",
   "private": true,
   "main": "src/index.ts",
   "peerDependencies": {

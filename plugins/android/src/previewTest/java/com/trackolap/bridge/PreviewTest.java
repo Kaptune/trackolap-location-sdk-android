@@ -21,6 +21,7 @@ public class PreviewTest implements LocationBridge.Reply {
         assertEquals("SIMULATED", invoke("requestPermissions"));
         assertEquals("SIMULATED", invoke("recoveryStatus"));
         assertEquals("SIMULATED", invoke("batteryStatus"));
+        assertEquals("SIMULATED", invoke("backgroundRestrictionStatus"));
         assertEquals("SIMULATED", invoke("showBatteryGuidance"));
         assertEquals("IDLE", invoke("status"));
         assertEquals("PAUSED", invoke("init"));

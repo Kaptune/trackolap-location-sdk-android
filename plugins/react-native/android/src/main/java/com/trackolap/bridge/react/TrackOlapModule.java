@@ -24,6 +24,7 @@ public final class TrackOlapModule extends NativeTrackOlapSpec {
     @Override public void requestPermissions(Promise promise) { invoke("requestPermissions", promise); }
     @Override public void recoveryStatus(Promise promise) { invoke("recoveryStatus", promise); }
     @Override public void batteryStatus(Promise promise) { invoke("batteryStatus", promise); }
+    @Override public void backgroundRestrictionStatus(Promise promise) { invoke("backgroundRestrictionStatus", promise); }
     @Override public void showBatteryGuidance(Promise promise) { invoke("showBatteryGuidance", promise); }
     @Override public void init(Promise promise) { invoke("init", promise); }
     @Override public void startTracking(Promise promise) { invoke("startTracking", promise); }

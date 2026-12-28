@@ -26,9 +26,10 @@ final class Engine {
                         ? "CONFIGURED" : "HOST_REQUIRED");
                 return;
             case "batteryStatus":
-                android.os.PowerManager power = activity.getSystemService(android.os.PowerManager.class);
-                reply.success(power == null ? "UNKNOWN" :
-                        power.isIgnoringBatteryOptimizations(activity.getPackageName()) ? "EXEMPT" : "OPTIMIZED");
+                reply.success(TrackOlapLocation.batteryStatus(activity).name());
+                return;
+            case "backgroundRestrictionStatus":
+                reply.success(TrackOlapLocation.backgroundRestrictionStatus(activity).name());
                 return;
             case "showBatteryGuidance":
                 if (reviewing || signingOut()) { reply.error("BUSY"); return; }
@@ -71,7 +72,11 @@ final class Engine {
                 }
                 return;
         }
-        if (method.equals("init") && active()) { reply.success(status); return; }
+        if (method.equals("init") && active() && (reviewing || activity == null
+                || activity.isFinishing() || activity.isDestroyed() || !activity.hasWindowFocus())) {
+            reply.success(status);
+            return;
+        }
         if (reviewing || logoutReply != null) { reply.error("BUSY"); return; }
         switch (method) {
             case "requestPermissions":

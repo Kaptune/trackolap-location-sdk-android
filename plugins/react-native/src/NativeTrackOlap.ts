@@ -6,6 +6,7 @@ export interface Spec extends TurboModule {
   requestPermissions(): Promise<string>;
   recoveryStatus(): Promise<string>;
   batteryStatus(): Promise<string>;
+  backgroundRestrictionStatus(): Promise<string>;
   showBatteryGuidance(): Promise<string>;
   init(): Promise<string>;
   startTracking(): Promise<string>;

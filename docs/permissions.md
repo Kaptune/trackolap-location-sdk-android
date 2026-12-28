@@ -27,6 +27,20 @@ TrackOlapLocation.requestPermissions(activity, result -> {
 
 With `HOST_MANAGED`, your app handles disclosure, consent and permissions. Explain how Start and Stop use precise location from GPS or, when enabled, fused location. Include background use, restart recovery, offline collection, later uploads and device, app, network and settings diagnostics. Explain any motion, signal or direction data, approximate location updates, one-time checks and simulated location reporting you enable. Recheck permissions when returning from settings.
 
+## Battery settings
+
+After the required permissions, `SDK_MANAGED` may offer battery guidance if Android or the phone manufacturer limits background activity. Choose **Open settings** to review the app’s battery options or **Continue** to keep the current settings. The SDK rechecks permissions on return and can report `READY` with battery optimization enabled.
+
+If a screen change interrupts the warning, it can appear again when the app resumes. Once the user responds, the SDK skips unchanged advice. In `HOST_MANAGED`, your app decides when to offer guidance.
+
+| Optional Android call | Result |
+| --- | --- |
+| `TrackOlapLocation.backgroundRestrictionStatus(context)` | `RESTRICTED`, `NOT_RESTRICTED` or `UNKNOWN` |
+| `TrackOlapLocation.batteryStatus(context)` | `OPTIMIZED`, `EXEMPT` or `UNKNOWN` |
+| `TrackOlapLocation.showBatteryGuidance(activity)` | Open guidance from a visible screen when the user asks for help. |
+
+Use `Listener.onBackgroundStatusChanged(restriction, battery)` to receive updates. These checks are advisory. Manufacturer settings such as Autostart may also affect tracking.
+
 ## Ongoing notification
 
 The SDK shows a foreground service notification while tracking. Tracking can continue when the app is minimized. A paused notification means collection has paused. Blocking notifications pauses tracking.

@@ -1,10 +1,10 @@
 # TrackOlap Location SDK for Android
 
-**1.0.12 · Sandbox · Android 7.0+ (API 24)**
+**1.0.13 · Sandbox · Android 7.0+ (API 24)**
 
 Add location tracking and device alerts to an Android app. Your app handles sign-in. For employees, Start requests IN and Stop requests OUT. Start requires a fresh, precise location. Check the confirmed OUT state after Stop. The SDK manages location updates and shows an ongoing notification during tracking.
 
-[Download Maven ZIP](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.12/location-sdk-1.0.12-maven.zip) · [Standalone AAR](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.12/location-sdk-1.0.12.aar) · [Checksums](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.12/SHA256SUMS) · [Release notes](https://github.com/Kaptune/trackolap-location-sdk-android/releases/tag/v1.0.12)
+[Download Maven ZIP](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.13/location-sdk-1.0.13-maven.zip) · [Standalone AAR](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.13/location-sdk-1.0.13.aar) · [Checksums](https://github.com/Kaptune/trackolap-location-sdk-android/releases/download/v1.0.13/SHA256SUMS) · [Release notes](https://github.com/Kaptune/trackolap-location-sdk-android/releases/tag/v1.0.13)
 
 ## Integration flow
 
@@ -70,10 +70,8 @@ Open **TrackOlap Location**. Tap **Initialize SDK**, then **Start tracking** to 
 
 Use the [Android API guide](docs/integration.md#3-initialize-and-control-tracking) or the [framework API guide](docs/frameworks.md#api) to add tracking controls.
 
-## Upgrading to 1.0.12
+## Upgrading to 1.0.13
 
-Update the Maven package and dependency together. Review [permissions](docs/permissions.md) before starting. Turn on Android Location and allow precise location and notifications. On Android 10 and later, allow location **all the time**.
+Extract the [Maven ZIP](docs/integration.md#1-install-the-sandbox-sdk) into a fresh folder and point `trackolapMavenDir` to it. Update your Android dependency or use the matching [framework plugins](docs/frameworks.md). Existing integrations need no new calls.
 
-Keep the app visible during Start and Stop. If your account allows it, both actions can use [fused location](docs/integration.md#3-initialize-and-control-tracking) when GPS is unavailable. Stop ends local tracking immediately. Confirm OUT before signing out.
-
-Native Android apps can [wait for a result](docs/integration.md#wait-for-a-result) and opt into [device renewal](docs/onboarding.md#optional-device-renewal). Existing session providers continue to work.
+The default permission flow now includes [optional battery guidance](docs/permissions.md#battery-settings). Users can continue without changing battery settings. Precise location, notifications and background location on Android 10 and later are still required for tracking.
